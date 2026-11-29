@@ -93,8 +93,8 @@ function vPractice() {
   const c = S.cat === "weak" ? { zh: "我的弱點", color: "#1c1c26", what: "從你分數最低的音挑題目：" + weakest().slice(0, 3).map(x => "/" + x.p + "/").join("、") } : catOf(S.cat);
   const items = itemsFor(S.cat, S.kind);
   const kinds = [["sent", "句子"], ["word", "單字"], ["scene", "我的情境"]];
-  const banner = !(Azure.getCreds() || {}).key ? `<div class="banner">${prefs.demo ? "目前是<b>示範模式</b>：分數是假的，用來先看看怎麼用。" : "還沒設定 Azure 金鑰，錄音不能評分。"}<button class="pill" data-gotab="settings">設定金鑰 ›</button></div>` : "";
-  const vids = S.kind !== "scene" && c.videos ? `<div class="tvids">${c.videos.map(([t, q]) => `<a href="${ytSearch(q)}" target="_blank" rel="noopener">${IC.play}${esc(t)}</a>`).join("")}</div>` : "";
+  const banner = !(Azure.getCreds() || {}).key ? `<div class="banner"><span>${prefs.demo ? "目前是<b>示範模式</b>：分數是假的，用來先看看怎麼用。" : "還沒設定 Azure 金鑰，錄音不能評分。"}</span><button class="pill" data-gotab="settings">設定金鑰 ›</button></div>` : "";
+  const vids = S.kind !== "scene" && c.videos ? `<div class="tvids">${c.videos.map(([t, q]) => `<a href="${ytSearch(q)}" target="_blank" rel="noopener">${IC.play2}${esc(t)}</a>`).join("")}</div>` : "";
   return `${banner}<h1>練習</h1>${circles(list, S.cat, "cat")}
   <div class="chips">${kinds.map(([k, n]) => `<button class="chip" data-kind="${k}" aria-pressed="${k === S.kind}">${n}</button>`).join("")}</div>
   <div class="hero"><div class="bar" style="background:${S.kind === "scene" ? "var(--blue)" : c.color}"></div>
