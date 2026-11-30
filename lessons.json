@@ -1,0 +1,794 @@
+{
+ "lessons": [
+  {
+   "date": "2026-11-27",
+   "kind": "文法",
+   "title": "現在完成式 vs 過去式",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "核心邏輯：看這件事有沒有「時間錨點」。\n- 有明確的過去時間點（last month、in 2024）→ **過去式**。事情已結束，跟現在切開。\n- 沒有時間點，重點是「到現在為止的累積或結果」→ **現在完成式**（have + p.p.）。\n\n中文母語者常犯：*We have launched in March.* 有 in March 就不能用完成式。"
+    },
+    {
+     "type": "blanks",
+     "title": "選出正確的時態",
+     "items": [
+      {
+       "q": "We ___ 200 sign-ups since we ___ the beta.",
+       "opts": [
+        [
+         "got",
+         "have gotten"
+        ],
+        [
+         "launched",
+         "have launched"
+        ]
+       ],
+       "a": [
+        "have gotten",
+        "launched"
+       ],
+       "why": "since 之後是過去的起點（launched，過去式）；到現在累積了 200 個，用完成式。"
+      },
+      {
+       "q": "Last quarter, we ___ to 30 customers.",
+       "opts": [
+        [
+         "talked",
+         "have talked"
+        ]
+       ],
+       "a": [
+        "talked"
+       ],
+       "why": "Last quarter 是明確的過去時間點。"
+      },
+      {
+       "q": "I ___ to a VC before.",
+       "opts": [
+        [
+         "never pitched",
+         "have never pitched"
+        ]
+       ],
+       "a": [
+        "have never pitched"
+       ],
+       "why": "「到現在為止從來沒有」，沒有時間點，用完成式。"
+      },
+      {
+       "q": "Our revenue ___ 40% so far this year.",
+       "opts": [
+        [
+         "grew",
+         "has grown"
+        ]
+       ],
+       "a": [
+        "has grown"
+       ],
+       "why": "so far this year：今年到現在為止，還沒結束。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "寫兩句介紹你的 traction：一句過去式，一句現在完成式。",
+     "sample": [
+      "We launched our beta in October.",
+      "Since then, we have signed up 120 teams."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "口說",
+   "title": "60 秒自我介紹（PREP）",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "口說卡住，通常是邊講邊想「下一句要講什麼」。先把骨架固定下來，腦力就能留給用字和發音。\n- **Point**：一句話說你是誰、在做什麼\n- **Reason**：為什麼做這件事\n- **Example**：一個具體的數字或故事\n- **Point**：收回主旨，或丟一個 ask"
+    },
+    {
+     "type": "write",
+     "prompt": "照這個範本填完四句，寫好之後按「唸我寫的」，一句一句評分。",
+     "hint": "I'm Miranda, and I'm building ___ for ___.\nI started it because I noticed that ___.\nFor example, one of our users ___.\nSo right now, I'm looking for ___.",
+     "speak": true,
+     "sample": [
+      "I'm Miranda, and I'm building a feedback tool for small product teams.",
+      "I started it because I noticed that customer feedback gets lost in chat.",
+      "For example, one of our users cut their weekly review from two hours to twenty minutes.",
+      "So right now, I'm looking for ten more teams to try it."
+     ]
+    },
+    {
+     "type": "text",
+     "md": "最後：開手機計時，不看稿大聲講 3 次，每次控制在 60 秒內。"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "發音",
+   "title": "TH（/θ/ 和 /ð/）",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "中文沒有「舌頭伸到齒間」的音，大腦會自動換成最接近的音：think 變 sink，three 變 free，this 變 dis。\n- 舌尖輕放在上下門牙之間，露出一點點。\n- **/θ/**（think）：不振動聲帶，只送氣，像漏風。\n- **/ð/**（this）：同樣舌位，聲帶振動，摸喉嚨會感覺到震動。\n\n先對著鏡子慢慢說 think、three、this、that，確認每次都看得到舌尖。"
+    },
+    {
+     "type": "say",
+     "title": "最小對立：兩個字要聽起來明顯不同",
+     "words": true,
+     "items": [
+      "think",
+      "sink",
+      "three",
+      "free",
+      "thank",
+      "tank",
+      "they",
+      "day"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "創業句子：先慢後快",
+     "items": [
+      "I think our growth this month is worth three times more than last month.",
+      "Thank you for taking the time to think it through."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "文法",
+   "title": "冠詞 a / the / 不加",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "中文沒有冠詞，所以這是中文母語者最常漏的字。問自己兩個問題：\n1. **聽的人知道我指的是「哪一個」嗎？** 知道就用 **the**（前面提過、獨一無二、雙方都清楚）。\n2. **不知道的話，可數嗎？** 可數單數用 **a/an**。複數或不可數就**不加**，表示泛指。\n\n*We built **an** app. **The** app helps small teams manage feedback.*"
+    },
+    {
+     "type": "blanks",
+     "title": "填 a、an、the，或 ✕（不加）",
+     "items": [
+      {
+       "q": "We're solving ___ problem that most founders face.",
+       "opts": [
+        [
+         "a",
+         "an",
+         "the",
+         "✕"
+        ]
+       ],
+       "a": [
+        "a"
+       ],
+       "why": "第一次提到、可數單數。"
+      },
+      {
+       "q": "___ problem is that ___ customer feedback is scattered everywhere.",
+       "opts": [
+        [
+         "a",
+         "an",
+         "the",
+         "✕"
+        ],
+        [
+         "a",
+         "an",
+         "the",
+         "✕"
+        ]
+       ],
+       "a": [
+        "the",
+        "✕"
+       ],
+       "why": "problem 前面提過用 the；customer feedback 不可數、泛指，不加。"
+      },
+      {
+       "q": "Our product is ___ AI tool for ___ small teams.",
+       "opts": [
+        [
+         "a",
+         "an",
+         "the",
+         "✕"
+        ],
+        [
+         "a",
+         "an",
+         "the",
+         "✕"
+        ]
+       ],
+       "a": [
+        "an",
+        "✕"
+       ],
+       "why": "AI 唸起來是母音開頭（ei），用 an；small teams 複數泛指，不加。"
+      },
+      {
+       "q": "Last week, we met ___ investor. ___ investor asked about ___ pricing.",
+       "opts": [
+        [
+         "a",
+         "an",
+         "the",
+         "✕"
+        ],
+        [
+         "a",
+         "an",
+         "the",
+         "✕"
+        ],
+        [
+         "a",
+         "an",
+         "the",
+         "✕"
+        ]
+       ],
+       "a": [
+        "an",
+        "the",
+        "✕"
+       ],
+       "why": "第一次提到用 an（母音開頭），第二次用 the；pricing 泛指不可數。如果是指你們的定價，our pricing 更自然。"
+      },
+      {
+       "q": "___ users love ___ onboarding flow we launched in October.",
+       "opts": [
+        [
+         "a",
+         "an",
+         "the",
+         "✕"
+        ],
+        [
+         "a",
+         "an",
+         "the",
+         "✕"
+        ]
+       ],
+       "a": [
+        "✕",
+        "the"
+       ],
+       "why": "users 泛指複數不加（指你的使用者可用 Our users）；flow 後面有「we launched in October」限定是哪一個，用 the。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "用你自己的產品寫兩句，每句至少用到一個冠詞。",
+     "speak": true,
+     "sample": [
+      "We built an app for small teams.",
+      "The app turns scattered feedback into a weekly report."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "發音",
+   "title": "R 和 L",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "兩個音的差別在舌尖**有沒有碰到上排牙齦**。\n- **L**：舌尖頂住上排門牙後面的牙齦，聲音從舌頭兩側出來。字尾的 L（feel、call）舌尖也要頂上去，不然 feel 會變 fee。\n- **R**：舌尖**不碰任何地方**，往後捲或整個舌頭往後縮，嘴唇微微嘟起。\n\n檢查法：唸 light 時舌尖有碰到，唸 right 時完全懸空。"
+    },
+    {
+     "type": "say",
+     "title": "最小對立",
+     "words": true,
+     "items": [
+      "right",
+      "light",
+      "read",
+      "lead",
+      "rice",
+      "lice",
+      "grass",
+      "glass"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "創業句子",
+     "items": [
+      "Our retention rate rose really fast last quarter.",
+      "Let's roll out the release early next week.",
+      "I'd really like to learn more about your role."
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "寫一句包含 R 和 L 的句子，介紹你們最近發佈的功能，寫完唸出來。",
+     "speak": true,
+     "sample": [
+      "We released a new reporting feature last Friday."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "文法",
+   "title": "時間介係詞 in / on / at",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "把時間想成由大到小的三層容器：\n- **in**：大範圍、一段時間：in December、in 2026、in the morning、in Q1\n- **on**：某一天：on Monday、on December 3、on my birthday\n- **at**：精確的時間點：at 3 pm、at noon、at the end of the month\n\n例外要記：**at night**、**on the weekend**（美式）/ at the weekend（英式）。有 next、last、this、every 時**不加**介係詞：*next Monday*，不是 ~~on next Monday~~。"
+    },
+    {
+     "type": "blanks",
+     "title": "填 in、on、at，或 ✕",
+     "items": [
+      {
+       "q": "Let's meet ___ Thursday ___ 10 am.",
+       "opts": [
+        [
+         "in",
+         "on",
+         "at",
+         "✕"
+        ],
+        [
+         "in",
+         "on",
+         "at",
+         "✕"
+        ]
+       ],
+       "a": [
+        "on",
+        "at"
+       ],
+       "why": "某一天用 on，精確時間點用 at。"
+      },
+      {
+       "q": "We plan to raise our seed round ___ Q2.",
+       "opts": [
+        [
+         "in",
+         "on",
+         "at",
+         "✕"
+        ]
+       ],
+       "a": [
+        "in"
+       ],
+       "why": "一季是一段時間，用 in。"
+      },
+      {
+       "q": "I'll send you the deck ___ next week.",
+       "opts": [
+        [
+         "in",
+         "on",
+         "at",
+         "✕"
+        ]
+       ],
+       "a": [
+        "✕"
+       ],
+       "why": "有 next 就不加介係詞。"
+      },
+      {
+       "q": "Our team usually ships updates ___ the end of the month.",
+       "opts": [
+        [
+         "in",
+         "on",
+         "at",
+         "✕"
+        ]
+       ],
+       "a": [
+        "at"
+       ],
+       "why": "at the end of：一個時間點。"
+      },
+      {
+       "q": "I do my best thinking ___ the morning, not ___ night.",
+       "opts": [
+        [
+         "in",
+         "on",
+         "at",
+         "✕"
+        ],
+        [
+         "in",
+         "on",
+         "at",
+         "✕"
+        ]
+       ],
+       "a": [
+        "in",
+        "at"
+       ],
+       "why": "in the morning，但 at night 是固定說法。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "寫一封約會議的兩句話，用到 on 和 at。",
+     "speak": true,
+     "sample": [
+      "Are you free on Wednesday at 2 pm?",
+      "If not, I'm also available at 10 am on Friday."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "口說",
+   "title": "一句話講清楚你在做什麼",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "投資人和客戶只會給你一句話的注意力。公式：\n\n**We help [誰] [做到什麼結果] by [怎麼做].**\n\n- 「誰」要具體：small product teams，比 companies 好。\n- 「結果」用對方的語言，講好處不講功能：stop losing customer feedback，比 AI-powered feedback management 好。\n- 唸的時候，重音放在「誰」和「結果」的關鍵字上。"
+    },
+    {
+     "type": "say",
+     "title": "先跟讀範例，注意重音",
+     "items": [
+      "We help small product teams stop losing customer feedback.",
+      "We help busy founders turn customer calls into a clear roadmap."
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "用公式寫你自己的一句話，再寫一句 15 秒的補充（一個數字或例子）。",
+     "speak": true,
+     "sample": [
+      "We help small product teams stop losing customer feedback by collecting it from every channel into one place.",
+      "Our first users cut their weekly review time by seventy percent."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "發音",
+   "title": "字尾子音不要吞掉",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "中文的字幾乎都以母音或 n、ng 結尾，所以英文字尾的 t、d、k、s、z 很容易被吞掉：*need* 變 *nee*，*cats* 變 *cat*。\n- **字尾 t/d/k**：嘴巴要做出那個動作，就算聲音很輕也要「停」在那裡。\n- **字尾 s/z**：複數和第三人稱 s 一定要有氣流，這也是文法分數的一部分。\n- **連音**：字尾子音碰到下一個字的母音要連起來：*need it* → nee-dit、*check it out* → che-ki-tout。"
+    },
+    {
+     "type": "say",
+     "title": "單字",
+     "words": true,
+     "items": [
+      "need",
+      "needs",
+      "worked",
+      "asked",
+      "products",
+      "helped"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子（注意連音）",
+     "items": [
+      "We need it by the end of next week.",
+      "She asked about our products and pricing.",
+      "Let's check it out and get back to them."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "文法",
+   "title": "可數 vs 不可數",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "中文不分可數不可數，但英文有一批「看起來可以數，其實不行」的字，商業場合天天用到：\n- **feedback、information、advice、research、equipment、software、news**：不可數。**不加 s、不用 a**。\n- 要數的話加單位：*a piece of feedback*、*two pieces of advice*。\n- 「很多」：不可數用 **much / a lot of**，可數用 **many / a lot of**。「比較少」：不可數 **less**，可數 **fewer**。"
+    },
+    {
+     "type": "blanks",
+     "title": "選正確的寫法",
+     "items": [
+      {
+       "q": "We got ___ from our users this week.",
+       "opts": [
+        [
+         "a lot of feedback",
+         "a lot of feedbacks"
+        ]
+       ],
+       "a": [
+        "a lot of feedback"
+       ],
+       "why": "feedback 不可數，不加 s。"
+      },
+      {
+       "q": "Can you give me ___ on fundraising?",
+       "opts": [
+        [
+         "some advice",
+         "an advice",
+         "some advices"
+        ]
+       ],
+       "a": [
+        "some advice"
+       ],
+       "why": "advice 不可數。"
+      },
+      {
+       "q": "We need ___ about the market.",
+       "opts": [
+        [
+         "more information",
+         "more informations"
+        ]
+       ],
+       "a": [
+        "more information"
+       ],
+       "why": "information 不可數。"
+      },
+      {
+       "q": "This plan has ___ features but ___ complexity.",
+       "opts": [
+        [
+         "fewer",
+         "less"
+        ],
+        [
+         "fewer",
+         "less"
+        ]
+       ],
+       "a": [
+        "fewer",
+        "less"
+       ],
+       "why": "features 可數用 fewer；complexity 不可數用 less。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "寫兩句描述你最近收到的用戶回饋，用到 feedback 和 a piece of。",
+     "speak": true,
+     "sample": [
+      "We received a lot of feedback after the launch.",
+      "One piece of feedback really surprised us."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "發音",
+   "title": "長短母音 ship / sheep",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "英文的長短母音差別在**嘴型鬆緊**，不只是長短。\n- **/iː/**（sheep、team）：嘴角往兩邊拉，像微笑，肌肉繃緊。\n- **/ɪ/**（ship、it）：嘴巴放鬆，介於「一」和「欸」之間，短而鬆。\n\n台灣口音常把兩個都唸成「一」，結果 *live* 聽起來像 *leave*、*it* 像 *eat*。"
+    },
+    {
+     "type": "say",
+     "title": "最小對立",
+     "words": true,
+     "items": [
+      "ship",
+      "sheep",
+      "live",
+      "leave",
+      "fill",
+      "feel",
+      "it",
+      "eat"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子",
+     "items": [
+      "Please fill in the sheet before the meeting.",
+      "Our team will live in the city to meet the clients.",
+      "It's easy to see the big picture."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "口說",
+   "title": "開會時禮貌地同意和反對",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "直接說 *No* 或 *I disagree* 在英文會議裡很重。常用的緩衝結構：\n- **部分同意 + 但是**：*I see your point, but...*／*That makes sense. My only concern is...*\n- **用問題代替反對**：*Have we considered...?*／*What if we...?*\n- **把意見變成資料**：*From what we've seen with users, ...*\n\n語調：句子裡的 **but** 和 **concern** 稍微停一下，讓對方知道轉折要來了。"
+    },
+    {
+     "type": "say",
+     "title": "跟讀",
+     "items": [
+      "I see your point, but I think we should test it first.",
+      "That makes sense. My only concern is the timeline.",
+      "Have we considered launching with a smaller group?"
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "想一個最近你不同意的決定，用上面任一個結構寫兩句。",
+     "speak": true,
+     "sample": [
+      "I see why we want to add more features, but I'm worried about the launch date.",
+      "What if we ship the core flow first and add the rest next month?"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "發音",
+   "title": "V 和 W",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "中文沒有 V，所以常變成 W 或 F：*very* 唸成 *wery*。\n- **V**：上排門牙輕碰下唇內側，聲帶振動，會有「嗡」的摩擦感。\n- **W**：牙齒完全不碰嘴唇，嘴唇先嘟成小圓圈再打開。\n\n檢查法：唸 very 時手指放下唇，應該感覺到震動。"
+    },
+    {
+     "type": "say",
+     "title": "最小對立",
+     "words": true,
+     "items": [
+      "very",
+      "wary",
+      "vest",
+      "west",
+      "vine",
+      "wine",
+      "vote",
+      "wrote"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子",
+     "items": [
+      "We have a very valuable vision for the next version.",
+      "Our investors will review the video on Wednesday."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "文法",
+   "title": "第三人稱單數的 s",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "主詞是 he、she、it 或單數名詞時，現在式動詞要加 **s**。中文動詞不變化，所以這個 s 很常漏，而且唸的時候也容易吞掉（跟字尾子音那課有關）。\n- *Our product **helps** teams...*（product 是單數）\n- *Each user **gets**...*／*Everyone **wants**...*（each、everyone 都當單數）\n- *The team **is**...*（美式：team、company 當單數）\n- 否定和疑問用 does：*She **doesn't** know.*、*Does it **work**?*（does 已經有 s，後面動詞不加）"
+    },
+    {
+     "type": "blanks",
+     "title": "選正確的動詞",
+     "items": [
+      {
+       "q": "Our app ___ teams track feedback.",
+       "opts": [
+        [
+         "help",
+         "helps"
+        ]
+       ],
+       "a": [
+        "helps"
+       ],
+       "why": "app 是單數。"
+      },
+      {
+       "q": "Everyone on the team ___ to ship faster.",
+       "opts": [
+        [
+         "want",
+         "wants"
+        ]
+       ],
+       "a": [
+        "wants"
+       ],
+       "why": "everyone 當單數。"
+      },
+      {
+       "q": "Does it ___ on mobile?",
+       "opts": [
+        [
+         "work",
+         "works"
+        ]
+       ],
+       "a": [
+        "work"
+       ],
+       "why": "does 已經處理了第三人稱，後面用原形。"
+      },
+      {
+       "q": "Each customer ___ a weekly report.",
+       "opts": [
+        [
+         "get",
+         "gets"
+        ]
+       ],
+       "a": [
+        "gets"
+       ],
+       "why": "each + 單數名詞，動詞加 s。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "用三句話描述你的產品怎麼運作，主詞都用 it 或 our product。",
+     "speak": true,
+     "sample": [
+      "Our product connects to Slack and email.",
+      "It collects every piece of feedback automatically.",
+      "Then it sends the team a short summary every Monday."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "發音",
+   "title": "重音：PROject 和 proJECT",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "英文靠重音分辨意思，重音放錯，對方要多花力氣才聽得懂。\n- 同一個字，**名詞重音在前、動詞重音在後**：*a PROject* / *to proJECT*、*a REcord* / *to reCORD*、*an INcrease* / *to inCREASE*。\n- 重音節：**更長、更大聲、音調更高**。非重音節母音弱化成 /ə/（「呃」）。\n- 台灣口音常每個音節一樣重，聽起來像機器人。"
+    },
+    {
+     "type": "say",
+     "title": "名詞和動詞",
+     "words": true,
+     "items": [
+      "project",
+      "present",
+      "record",
+      "increase"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子（注意名詞和動詞的重音位置）",
+     "items": [
+      "We expect sales to increase after the increase in our budget.",
+      "I want to present the present results to the team.",
+      "Let me record this meeting for our records."
+     ]
+    }
+   ]
+  }
+ ]
+}
