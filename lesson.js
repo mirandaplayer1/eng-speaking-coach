@@ -1,6 +1,6 @@
 // 每日 10 分鐘：課程放在 lessons.json（每課一個日期），App 打開就顯示今天那一課。
 // 題型：text（說明）、blanks（點選填空，立刻對答案）、say（跟讀，用 Azure 評分）、write（自己寫，看參考寫法，也可以唸自己寫的句子評分）。
-// 完成紀錄和寫的內容只存在這台手機。
+// 完成紀錄和寫的內容存在這台手機；有登入帳號的話會跟著帳號同步（sync.js）。
 (function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -123,6 +123,7 @@
     writes[k] = e.target.value; store("lesson-writes", writes);
     const b = e.target.parentElement.querySelector("[data-wsay]"); if (b) b.disabled = !e.target.value.trim();
   });
+  window.addEventListener("sync-pulled", () => { done = load("lesson-done", done); writes = load("lesson-writes", writes); });
   window.addEventListener("drill-closed", () => { if (idx >= 0 && !$("#lesson").hidden) document.getElementById("tabs").hidden = true; });
 
   fetch("lessons.json", { cache: "no-cache" }).then(r => r.json()).then(j => {

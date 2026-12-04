@@ -1,13 +1,13 @@
 // Vercel serverless function：用 Google 官方 Gemini API 讀 YouTube 影片，產生逐句英文字幕（含起訖秒數）給 shadowing 用。
 // 獨立服務，只用這個 Vercel 專案自己的環境變數 GEMINI_API_KEY（可選 GEMINI_MODEL）。
-// GET /api/subs?v=VIDEO_ID&from=秒數  ->  { video_id, title, from, to, lines:[{start,end,text}], more }
+// GET /api/subs?v=VIDEO_ID&from=秒數  ->  { video_id, title, from, to, lines:[{start,end,text,spk?,turn?}], more }
 // 一次 5 分鐘，前端看到哪裡再要下一段；結果在 Vercel CDN 快取一天，同一段不會重複花額度。
 const CHUNK = 300;
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
 const SCHEMA = {
   type: "OBJECT",
   properties: {
-    lines: { type: "ARRAY", items: { type: "OBJECT", properties: { start: { type: "STRING" }, end: { type: "STRING" }, text: { type: "STRING" } }, required: ["start", "end", "text"] } },
+    lines: { type: "ARRAY", items: { type: "OBJECT", properties: { start: { type: "STRING" }, end: { type: "STRING" }, text: { type: "STRING" }, speaker: { type: "STRING" } }, required: ["start", "end", "text"] } },
     reached_end: { type: "BOOLEAN" },
   },
   required: ["lines", "reached_end"],
@@ -41,7 +41,8 @@ export default async function handler(req, res) {
   }
   const prompt =
     `Transcribe the English speech in this clip (from ${clock(from)} to ${clock(to)} of the full video) for a shadowing exercise.\n` +
-    `- One line per spoken sentence or natural phrase, 4 to 16 words. Split long sentences at natural pauses.\n` +
+    `- One line per spoken sentence. Only split a sentence when it is longer than 16 words, and then at a natural pause (comma, conjunction). Join very short sentences (1 to 2 words) with their neighbour if the same person says them.\n` +
+    `- One speaker per line: never put words from two different people on the same line. If more than one person speaks in the clip, set "speaker" to their name if it is known, otherwise "A", "B", "C" (consistently). Leave "speaker" empty when there is only one speaker. Never write the speaker name inside "text".\n` +
     `- "start" and "end" are times in the FULL video (not relative to the clip) as M:SS.s, as tight as possible around the speech.\n` +
     `- Verbatim words with normal punctuation and capitalisation. Do not summarise, skip or translate. Leave out music and sound effects.\n` +
     `- "reached_end" is true only if the video itself ends before ${clock(to)}.`;
@@ -59,14 +60,17 @@ export default async function handler(req, res) {
   let data;
   try { data = JSON.parse(text.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "")); } catch (_) { return res.status(502).json({ error: "字幕格式錯誤，請重試。" }); }
   let lines = (Array.isArray(data.lines) ? data.lines : [])
-    .map((l) => ({ start: secs(l.start), end: secs(l.end), text: String(l.text || "").trim() }))
+    .map((l) => ({ start: secs(l.start), end: secs(l.end), text: String(l.text || "").trim(), spk: String(l.speaker || "").trim().slice(0, 24) }))
     .filter((l) => l.text && Number.isFinite(l.start));
   // 有些回應給的是相對於片段的時間：全部落在片段之前就整體平移
   if (lines.length && from > 0 && Math.max(...lines.map((l) => l.start)) < from) lines = lines.map((l) => ({ ...l, start: l.start + from, end: l.end + from }));
   lines = lines.sort((a, b) => a.start - b.start).map((l, i, a) => {
     const next = a[i + 1] ? a[i + 1].start : l.start + 8;
     const end = Number.isFinite(l.end) && l.end > l.start ? Math.min(l.end, next + 0.3) : next;
-    return { start: Math.round(l.start * 10) / 10, end: Math.round(end * 10) / 10, text: l.text };
+    // 換人說話的那一句標記 turn，前端會顯示角色標籤
+    const o = { start: Math.round(l.start * 10) / 10, end: Math.round(end * 10) / 10, text: l.text };
+    if (l.spk) { o.spk = l.spk; if (!a[i - 1] || a[i - 1].spk !== l.spk) o.turn = true; }
+    return o;
   });
   res.setHeader("Cache-Control", "s-maxage=86400");
   return res.status(200).json({ video_id: vid, title, from, to, lines, more: !data.reached_end && lines.length > 0 });

@@ -127,12 +127,13 @@ function vStats() {
   <h2>最弱的音</h2>
   ${w.length ? `<div class="list">${w.map(x => { const a = Math.round(x.avg), t = TIPS[x.p]; return `<button class="pbar" data-weak="${esc(t && t.cat || "")}"><b>/${esc(x.p)}/</b><i><span style="width:${a}%;background:${col(a)}"></span></i><em style="color:${col(a)}">${a}</em><small>${esc(t ? t.n : "")}${t && t.cat ? "　點我練習 ›" : ""}</small></button>`; }).join("")}</div>`
     : `<div class="hint">練幾題之後，這裡會列出你分數最低的音素。</div>`}
-  <p class="mute" style="margin-top:16px">紀錄只存在這台 iPhone 的 Safari 裡。</p>`;
+  <p class="mute" style="margin-top:16px">${window.Sync && Sync.signedIn() ? "紀錄跟著你的帳號（" + esc(Sync.email()) + "）。錄音只留在這台手機。" : "紀錄只存在這台 iPhone 的 Safari 裡。到「設定」登入帳號，換手機也還在。"}</p>`;
 }
 function vSettings() {
   const c = Azure.getCreds() || {};
   const regions = [["eastasia", "East Asia（香港）"], ["southeastasia", "Southeast Asia（新加坡）"], ["japaneast", "Japan East"], ["westus2", "West US 2"], ["eastus", "East US"], ["westeurope", "West Europe"]];
   return `<h1>設定</h1>
+  ${window.Sync ? Sync.card() : ""}
   <div class="hero">
     <h3 style="font-size:20px">Azure 語音金鑰</h3>
     <p>發音評分用 Azure Speech。金鑰只存在這台手機，不會上傳到任何地方。</p>
@@ -286,6 +287,12 @@ document.addEventListener("keydown", e => { if (e.target.id === "vurl" && e.key 
 
 window.addEventListener("shadow-title", e => { const v = myVids.find(x => x.id === e.detail.id); if (v && e.detail.title && v.title !== e.detail.title) { v.title = e.detail.title; store("my-videos", myVids); if (S.tab === "videos") render(); } });
 window.addEventListener("shadow-scored", e => { record(e.detail); });
+// 帳號同步：別台裝置改過的資料拉下來之後，重新讀一次再畫（正在練習或看影片時不打斷，關掉後就是新的）
+window.addEventListener("sync-pulled", () => {
+  stats = load("stats", { ph: {}, items: {}, days: {} }); myVids = load("my-videos", []); prefs = load("prefs", prefs);
+  if (!ses && $("#shadow").hidden && $("#lesson").hidden && S.tab !== "settings") render();
+});
+window.addEventListener("sync-auth", () => { if (!ses && S.tab === "stats") render(); });
 window.App = { drill: items => start(0, items), resultView, histView, saveRec, recsFor, record, playBlob, stopAudio, say, toast, cls, isDemo: () => prefs.demo && !(Azure.getCreds() || {}).key, hasKey: () => !!(Azure.getCreds() || {}).key, goSettings: () => { S.tab = "settings"; render(); }, setDemo: v => { prefs.demo = v; store("prefs", prefs); } };
 // 以前沒有金鑰會自動開示範模式，結果錄音直接跳假分數。改成不自動開：沒有金鑰時清楚說要先設定，示範模式只在使用者自己選的時候用。
 if (prefs.v !== 2) { if (!(Azure.getCreds() || {}).key) prefs.demo = false; prefs.v = 2; store("prefs", prefs); }
