@@ -429,7 +429,7 @@
     if (seekT != null) { if ((t > seekT - 1 && t < seekT + .5) || Date.now() - seekAt > 1500) seekT = null; else return; }
     // YouTube 回報的時間大約 0.2 秒才更新一次，所以提早 0.1 秒喊停，才不會聽到下一句的開頭
     if (stopAt != null && (t >= stopAt - .1 || state === 0)) {
-      if (after) { const f = after; after = null; stopAt = null; player.pauseVideo(); return setTimeout(f, 250); }   // 原聲真的播完了，才播我的錄音
+      if (after) { const f = after; after = null; stopAt = null; player.pauseVideo(); return setTimeout(f, 60); }   // 原聲真的播完了，才播我的錄音
       if (opt.loop && cur >= 0) return seek(Math.max(0, V.lines[cur].start - .1));
       player.pauseVideo(); stopAt = null;
       return;   // 這一輪就停在這句，不要順手跳到下一句
@@ -453,7 +453,7 @@
     after = null;
     if (!ready || V.lines[i].start == null) {   // 沒有時間點：用語音合成唸這句
       cur = i; highlight(false); drawBar();
-      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(V.lines[i].text); u.lang = "en-US"; u.rate = opt.rate; if (then) u.onend = () => setTimeout(then, 250); speechSynthesis.speak(u); } catch (e) { then && then(); }
+      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(V.lines[i].text); u.lang = "en-US"; u.rate = opt.rate; if (then) u.onend = () => setTimeout(then, 60); speechSynthesis.speak(u); } catch (e) { then && then(); }
       return;
     }
     try { speechSynthesis.cancel(); } catch (e) {} App.stopAudio();
@@ -468,6 +468,7 @@
   let det = null;                       // 結果畫面：{ i, result, hist, sel }
   let scores = {};                      // 句子 index -> 最近一次分數
   function playBlob(b, t0, t1) { try { player && player.pauseVideo(); } catch (e) {} App.playBlob(b, t0, t1); }
+  function playMine(r) { try { player && player.pauseVideo(); } catch (e) {} App.playMine(r); }   // 我的整句，去掉頭尾的空白
   function sel() { return cur >= 0 ? cur : 0; }
   function doRec() {
     if (!V || !V.lines.length) return;
@@ -656,8 +657,8 @@
       const r = det.result;
       if (d.say != null) return playLine(det.i);
       if (d.sayw) return App.say(d.sayw, true);
-      if ("mine" in d) { after = null; return playBlob(r.audio); }
-      if ("ab" in d) return playLine(det.i, () => { if (det) playBlob(r.audio); });   // 原聲播完才播我的
+      if ("mine" in d) { after = null; return playMine(r); }
+      if ("ab" in d) { App.prime(r.audio); return playLine(det.i, () => { if (det) playMine(r); }); }   // 原聲播完馬上接我的，中間不留空白
       if (d.mineword != null) { const w = r.words[+d.mineword]; return playBlob(r.audio, w.t0, w.t1); }
       if (d.rec != null) { const x = det.hist[+d.rec]; if (x && x.result) { det.result = { ...x.result, audio: x.audio }; det.sel = null; drawDetail(); } return playBlob(x && x.audio); }
       if (d.w != null) { det.sel = +d.w; return drawDetail(); }

@@ -29,9 +29,9 @@ function toast(t) { const d = document.createElement("div"); d.className = "toas
 let voice = null;
 function pickVoice() { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /Samantha|Ava|Allison/.test(v.name) && /en-US/.test(v.lang)) || vs.find(v => v.lang === "en-US") || null; }
 try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
-function say(t, slow, then) {
+function say(t, slow, then, gap) {
   stopAudio();
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; if (voice) u.voice = voice; u.rate = (slow ? .7 : 1) * prefs.rate; if (then) u.onend = () => setTimeout(then, 350); speechSynthesis.speak(u); } catch (e) { toast("這台裝置不能播放示範語音"); }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; if (voice) u.voice = voice; u.rate = (slow ? .7 : 1) * prefs.rate; if (then) u.onend = () => setTimeout(then, gap ?? 350); speechSynthesis.speak(u); } catch (e) { toast("這台裝置不能播放示範語音"); }
 }
 
 // 每一題先由 AI 唸一次，唸完提示換你說（設定裡可以關掉）
@@ -45,14 +45,26 @@ function modelFirst() {
 const player = new Audio(); let playUrl = null, playEnd = null;
 player.addEventListener("timeupdate", () => { if (playEnd != null && player.currentTime >= playEnd) { player.pause(); playEnd = null; } });
 function stopAudio() { try { player.pause(); } catch (e) {} }
+let loaded = null;   // 現在放在播放器裡的那段錄音
+// 先把錄音放進播放器（還不播）。「示範→我」在示範還在唸的時候就先放好，示範一唸完可以馬上接
+function prime(blob) {
+  if (!blob || blob === loaded) return;
+  if (playUrl) URL.revokeObjectURL(playUrl);
+  playUrl = URL.createObjectURL(blob); player.src = playUrl; loaded = blob;
+  try { player.load(); } catch (e) {}
+}
 function playBlob(blob, t0, t1) {
   if (!blob) return toast("找不到這次錄音");
   try { speechSynthesis.cancel(); } catch (e) {}
-  if (playUrl) URL.revokeObjectURL(playUrl);
-  playUrl = URL.createObjectURL(blob); player.src = playUrl;
-  const go = () => { if (t0 != null) player.currentTime = Math.max(0, t0 - .08); playEnd = t1 != null ? t1 + .12 : null; player.play().catch(() => toast("無法播放，請再按一次")); };
-  if (t0 != null) player.addEventListener("loadedmetadata", go, { once: true }); else go();
-  player.load && t0 != null && player.load();
+  prime(blob);
+  const go = () => { if (t0 != null) player.currentTime = Math.max(0, t0 - .08); else if (player.currentTime) player.currentTime = 0; playEnd = t1 != null ? t1 + .12 : null; player.play().catch(() => toast("無法播放，請再按一次")); };
+  if (t0 != null && player.readyState < 1) player.addEventListener("loadedmetadata", go, { once: true }); else go();
+}
+// 播我的整句，但是跳過開頭和結尾沒講話的空白（從第一個字開始，到最後一個字結束）
+function playMine(r) {
+  if (!r) return toast("找不到這次錄音");
+  const ws = (r.words || []).filter(w => w.t0 != null && w.t1 != null && w.err !== "Omission");
+  ws.length ? playBlob(r.audio, ws[0].t0, ws[ws.length - 1].t1 + .15) : playBlob(r.audio);
 }
 let dbp = null;
 function db() {
@@ -268,8 +280,8 @@ document.addEventListener("click", e => {
   if ("close" in d) return close();
   if (d.say != null) return say(ses.items[ses.i].t, d.say === "1");
   if (d.sayw) return say(d.sayw, true);
-  if ("mine" in d) return playBlob(ses.result && ses.result.audio);
-  if ("ab" in d) return say(ses.items[ses.i].t, false, () => playBlob(ses.result && ses.result.audio));
+  if ("mine" in d) return playMine(ses.result);
+  if ("ab" in d) { prime(ses.result && ses.result.audio); return say(ses.items[ses.i].t, false, () => playMine(ses.result), 60); }   // 示範一唸完馬上接我的聲音，中間不留空白
   if (d.mineword != null) { const w = ses.result.words[+d.mineword]; return playBlob(ses.result.audio, w.t0, w.t1); }
   if (d.rec != null) { const x = ses.hist[+d.rec]; return playBlob(x && x.audio); }
   if (d.w != null) { ses.sel = +d.w; drawSheet(); return; }
@@ -297,7 +309,7 @@ window.addEventListener("sync-auth", () => {
   stats = load("stats", { ph: {}, items: {}, days: {} }); myVids = load("my-videos", []); prefs = load("prefs", prefs);
   if (!ses && $("#shadow").hidden && $("#lesson").hidden) render();
 });
-window.App = { drill: items => start(0, items), resultView, histView, saveRec, recsFor, record, playBlob, stopAudio, say, toast, cls, isDemo: () => prefs.demo && !(Azure.getCreds() || {}).key, hasKey: () => !!(Azure.getCreds() || {}).key, goSettings: () => { S.tab = "settings"; render(); }, setDemo: v => { prefs.demo = v; store("prefs", prefs); } };
+window.App = { drill: items => start(0, items), resultView, histView, saveRec, recsFor, record, playBlob, playMine, prime, stopAudio, say, toast, cls, isDemo: () => prefs.demo && !(Azure.getCreds() || {}).key, hasKey: () => !!(Azure.getCreds() || {}).key, goSettings: () => { S.tab = "settings"; render(); }, setDemo: v => { prefs.demo = v; store("prefs", prefs); } };
 // 以前沒有金鑰會自動開示範模式，結果錄音直接跳假分數。改成不自動開：沒有金鑰時清楚說要先設定，示範模式只在使用者自己選的時候用。
 if (prefs.v !== 2) { if (!(Azure.getCreds() || {}).key) prefs.demo = false; prefs.v = 2; store("prefs", prefs); }
 window.addEventListener("lessons-ready", () => { if (S.tab === "practice" && !ses) render(); });
