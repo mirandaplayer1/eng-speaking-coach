@@ -505,7 +505,7 @@
    "blocks": [
     {
      "type": "text",
-     "md": "**這是你錄音裡分數最低的音**（來自你 12/4 唸 Dan Koe 文章的錄音分析）。\n\n你唸了 224 次 /ð/（the、that、they 的開頭），平均 82 分，其他音大多 90 分以上。\n\n特別的是：你不是唸成 d 或 z，你是唸成 **L**。Azure 把你的句子聽成這樣：\n- that goal → 聽成 *let go*\n- those → 聽成 *lose*\n- they were → 聽成 *late we're*\n- that led → 聽成 *they lead*\n\n**為什麼會變 L：** 你的舌尖有往前，但是頂到上排牙齒後面的肉就停了，那是 L 的位置。\n\n**怎麼改：**\n1. 舌尖再往前一點，伸到上下門牙中間，輕輕咬住。\n2. 舌頭兩邊不要放鬆讓氣流過去（那樣就是 L）。氣要從舌尖和牙齒中間擠出來。\n3. 摸喉嚨，要有震動。"
+     "md": "**這是你錄音裡分數最低的音**（來自你 12/4 唸 Dan Koe 文章的錄音分析）。\n\n你唸了 272 次 /ð/（the、that、they 的開頭），平均 78 分，是所有音裡最低的（全部平均 88）。其中 23 次聽起來像 L。\n\n特別的是：你不是唸成 d 或 z，你是唸成 **L**。Azure 把你的句子聽成這樣：\n- that goal → 聽成 *let go*\n- those → 聽成 *lose*\n- they were → 聽成 *late we're*\n- that led → 聽成 *they lead*\n\n**為什麼會變 L：** 你的舌尖有往前，但是頂到上排牙齒後面的肉就停了，那是 L 的位置。\n\n**怎麼改：**\n1. 舌尖再往前一點，伸到上下門牙中間，輕輕咬住。\n2. 舌頭兩邊不要放鬆讓氣流過去（那樣就是 L）。氣要從舌尖和牙齒中間擠出來。\n3. 摸喉嚨，要有震動。"
     },
     {
      "type": "say",
@@ -549,15 +549,25 @@
   {
    "date": "2026-12-06",
    "kind": "發音",
-   "title": "goal 和 toward：別人聽成 go 和 tourist",
+   "title": "toward：7 次都沒唸清楚（加上字尾的 L）",
    "blocks": [
     {
      "type": "text",
-     "md": "這篇文章的關鍵字是 **goal**，你唸了 16 次。有幾次 Azure 聽成別的字（來自你 12/4 唸 Dan Koe 文章的錄音分析）：\n- goal → 聽成 *gold*、*go*、*goes*\n- goals → 聽成 *girls*\n- toward → 5 次都沒聽對（聽成 *tourist*、*total*、*tord*）\n- level → 聽成 *label*\n- take the → 聽成 *tail*\n\n**問題一：母音後面的 L（暗 L）。** goal、level、people、cycle 最後的 L，你的舌尖沒有上去，變成一個「歐」的母音。\n- 唸完 /oʊ/ 之後，舌尖要真的頂到上排牙齒後面，停住。\n- goal 是兩拍的感覺：go + ul。\n\n**問題二：toward。** 它只有一個重音，美式唸 **/tɔːrd/**（像 *tord*，一個音節），或 /təˈwɔːrd/。不要唸成 to-war-d 三段，也不要加 -ist。"
+     "md": "**toward** 你唸了 7 次，平均 79 分，中間的 **w 幾乎每次都是 0 分**（來自你 12/4 唸 Dan Koe 文章的錄音分析）。沒給原文時，Azure 把它聽成 *tourist*、*total*、*tord*，沒有一次聽成 toward。\n\n**怎麼改：** 唸成清楚的兩個音節 **tuh-WORD** /təˈwɔːrd/。\n1. 第一個音節很輕很短：tuh。\n2. 第二個音節先把嘴唇嘟圓（w），再打開唸 ORD。\n3. 重音在 WORD。\n\n**字尾的 L：** goal、level、people 最後的 L。對著原文評分時，你的 goal 平均 94，大部分是對的。只有少數幾次舌尖沒上去（最低 28 分），那幾次會被聽成 *go* 或 *gold*。\n- 唸完母音之後，舌尖要真的頂到上排牙齒後面，停住再結束。"
     },
     {
      "type": "say",
-     "title": "暗 L：最後舌尖要頂上去",
+     "title": "toward：兩個音節，w 要嘟嘴",
+     "items": [
+      "Toward.",
+      "Toward the goal.",
+      "Move toward it.",
+      "Every action moves you toward a goal."
+     ]
+    },
+    {
+     "type": "say",
+     "title": "字尾 L：最後舌尖要頂上去",
      "words": true,
      "items": [
       "go",
@@ -565,21 +575,9 @@
       "goals",
       "gold",
       "level",
-      "label",
       "people",
       "cycle",
-      "tail",
-      "tell"
-     ]
-    },
-    {
-     "type": "say",
-     "title": "toward：一個重音，像 tord",
-     "items": [
-      "Toward.",
-      "Toward the goal.",
-      "Move toward it.",
-      "Every action moves you toward a goal."
+      "tail"
      ]
     },
     {
@@ -596,55 +594,67 @@
   {
    "date": "2026-12-07",
    "kind": "發音",
-   "title": "短母音 /ɛ/：shred 不是 shade",
+   "title": "字尾的 -s、-es 和 -ng：stages、does、thing",
    "blocks": [
     {
      "type": "text",
-     "md": "你的短母音 **/ɛ/**（bed 的母音）會跑掉（來自你 12/4 唸 Dan Koe 文章的錄音分析）。Azure 聽成這樣：\n- shred → *shade*\n- level → *label*\n- led → *lead*\n- gets → *gas*\n- fact → *fat*（這個是 /æ/ 後面的 ct 不見了）\n\n另外兩組也混在一起：\n- least → *list*，itch → *each*（長短 i 兩個方向都錯過）\n- rotting → *routing*，not → *now*（/ɑ/ 滑成 /aʊ/）\n\n**怎麼改 /ɛ/：**\n1. 嘴巴開一半，嘴角不要往兩邊拉。\n2. 很短，唸完就停，**不要滑到「ㄟ一」**。滑過去就變成 /eɪ/（shade、label）。\n3. 嘴巴開太大就變成 /æ/（gas、bad）。\n\n記法：/ɛ/ 短、不動；/eɪ/ 長、會滑；/æ/ 嘴巴最大。"
+     "md": "除了 TH，你分數最低的兩個音是 **/ŋ/**（-ng，82 分）和 **/z/**（83 分）（來自你 12/4 唸 Dan Koe 文章的錄音分析）。兩個都是出現在字尾的時候出問題。\n\n**1. -es 少一個音節**\n- **stages** 你唸了 3 次，平均 34 分。前面 stage 都是 100，最後的 **-es 是 0 到 26 分**。\n- 規則：字尾是 s、z、sh、ch、j 的音，加 s 要**多唸一個音節 /ɪz/**。sta-ges、chan-ges、challen-ges。\n\n**2. s 和 z 互換**\n- 該是 z 卻唸成 s：does、says、because、as、evolves\n- 該是 s 卻唸成 z：success、weeks、let's、works\n- 分法：z 喉嚨有震動，前面的母音會拉長一點。s 沒有震動，前面的母音短。\n\n**3. -ng 唸成 n**\n- thing、telling、tying、procrastinating、something\n- /ŋ/ 是**舌頭後面**往上頂，舌尖留在下面不動。舌尖一碰到上面就變成 n。"
     },
     {
      "type": "say",
-     "title": "三個一組：/ɛ/ － /eɪ/ － /æ/",
+     "title": "-es 要多一個音節",
      "words": true,
      "items": [
-      "shred",
-      "shade",
-      "led",
-      "laid",
-      "lad",
-      "get",
-      "gate",
-      "gas",
-      "bed",
-      "bade",
-      "bad",
-      "level",
-      "label"
+      "stage",
+      "stages",
+      "change",
+      "changes",
+      "challenge",
+      "challenges",
+      "cause",
+      "causes"
      ]
     },
     {
      "type": "say",
-     "title": "長短 i 和 /ɑ/",
+     "title": "左邊 s，右邊 z",
      "words": true,
      "items": [
-      "least",
-      "list",
-      "each",
-      "itch",
-      "not",
-      "now",
-      "rotting",
-      "routing"
+      "bus",
+      "buzz",
+      "price",
+      "prize",
+      "place",
+      "plays",
+      "weeks",
+      "does",
+      "works",
+      "says"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "左邊 n，右邊 ng",
+     "words": true,
+     "items": [
+      "thin",
+      "thing",
+      "sin",
+      "sing",
+      "win",
+      "wing",
+      "telling",
+      "something"
      ]
     },
     {
      "type": "say",
      "title": "句子",
      "items": [
-      "The bodybuilder gets shredded for a competition.",
-      "You scratch your nose because you want to make the itch go away.",
-      "At the very least, read it to the end.",
-      "It's not what you say, it's what you do."
+      "The mind evolves through predictable stages over time.",
+      "The same thing happens when you see yourself as a lawyer.",
+      "Everyone else does it because it works.",
+      "Stop telling yourself that something is wrong."
      ]
     }
    ]
@@ -652,11 +662,11 @@
   {
    "date": "2026-12-08",
    "kind": "發音",
-   "title": "字尾掉了，意思就反了：can't、-ed、-ct",
+   "title": "字尾掉了，意思就反了：can't、-nt、-ct、m",
    "blocks": [
     {
      "type": "text",
-     "md": "你的子音在字的開頭 91 分，在字尾 89 分，字尾有兩個子音連在一起時掉到 86 分（來自你 12/4 唸 Dan Koe 文章的錄音分析）。分數差不多，但是**掉的那幾個剛好會改變意思**：\n- **can't → 聽成 can**（2 次）。意思完全相反。\n- disciplined → *discipline*，you've → *you*，aren't → *art*\n- last → *lasts*，thing → *things*（多加了 s）\n- **-ct 結尾最弱**：predict 19 分、predictive 14 分、predictable 36 分、accurate 13 分。k 和 t 兩個都要有。\n- **字尾 m 變成 n**：from、them、themselves、seem（8 次）。\n\n**怎麼改：**\n1. can't：母音 /æ/ 拉長、唸重，最後舌尖頂住停一下。can 在句子裡是很輕的 /kən/。靠輕重分，不是靠 t。\n2. -ct：先在喉嚨後面卡住（k），再舌尖彈一下（t）。predict = pre-DIK-t。\n3. 字尾 m：**嘴唇閉起來**再結束。嘴巴開著就是 n。"
+     "md": "你的子音在字的開頭 90 分，在字尾只有 **82 分**，字尾有兩個子音連在一起時掉到 **77 分**（來自你 12/4 唸 Dan Koe 文章的錄音分析）。這是你除了節奏以外最大的一塊。\n\n**掉最多的地方：**\n- **can't**：4 次裡有 3 次，最後的 t 只有 0 到 47 分。沒給原文時有 2 次被聽成 can，意思完全相反。\n- **-nt、-ct、-st**：movement（5 次，平均 54）、protect（平均 51）、effects（63）、must（69）。\n- **字尾 d**：74 分，是字尾裡最低的。disciplined 平均 71。\n- **字尾 m 變成 n 或 ng**：21 次。from、same、seem、games、alarm、harm。\n\n**怎麼改：**\n1. can't：母音 /æ/ 拉長、唸重，最後舌尖頂住停一下。can 在句子裡是很輕的 /kən/。靠輕重分。\n2. -nt、-ct：兩個子音都要做。movement 最後是 n 再加一個輕輕的 t。protect 是喉嚨卡住（k）再舌尖彈一下（t）。\n3. 字尾 m：**嘴唇閉起來**再結束。嘴巴開著就是 n。"
     },
     {
      "type": "say",
@@ -670,19 +680,19 @@
     },
     {
      "type": "say",
-     "title": "-ct 和 -ed：兩個子音都要聽得到",
+     "title": "兩個子音都要聽得到",
      "words": true,
      "items": [
+      "movement",
+      "protect",
+      "effects",
+      "must",
       "fact",
-      "effect",
-      "predict",
-      "predictable",
-      "predictive",
-      "productive",
-      "accurate",
       "disciplined",
       "conditioned",
-      "accepted"
+      "accepted",
+      "mind",
+      "kind"
      ]
     },
     {
@@ -694,20 +704,20 @@
       "them",
       "seem",
       "same",
-      "themselves",
-      "sun",
+      "games",
+      "alarm",
+      "harm",
       "some",
-      "then",
-      "them"
+      "sun"
      ]
     },
     {
      "type": "say",
      "title": "句子",
      "items": [
-      "The mind evolves through predictable stages over time.",
+      "Trust only movement.",
+      "You must have the lifestyle that creates the outcome.",
       "My own lifestyle seems a bit extreme and disciplined.",
-      "They were conditioned by the culturally accepted ideas of success.",
       "Protect yourself from the judgment that comes from sharing your work."
      ]
     }
@@ -720,7 +730,7 @@
    "blocks": [
     {
      "type": "text",
-     "md": "你的三個分數（來自你 12/4 唸 Dan Koe 文章的錄音分析）：\n- 發音準確 **95**\n- 流暢 **92**\n- 語調節奏 **79** ← 最低\n\n意思是：你的單音大多是對的，聽起來不自然的主因是**節奏**，不是發音。\n\n**我在數字裡看到的：**\n- 你每分鐘 116 個字。母語者朗讀大約 150 到 160。\n- 你最常在 **you** 前面停一下（12 次），也常在 and、to、that 前面停。這些是句子中間，不是該停的地方。\n- 唸到第 5 到 15 分鐘時分數掉最多（準確 95 → 90，流暢 94 → 87），最後又回來。是累了，不是不會。\n\n**怎麼練：**\n1. 一句話先用 / 切成「意思的一塊」，只在 / 的地方換氣。\n2. 每一塊只有 1 到 2 個字唸重，其他的字唸輕、唸快。\n3. 一次練 5 分鐘就好，不要一口氣唸 20 分鐘。\n\n**切法示範**（/ 是可以換氣的地方，粗體唸重）：\n- **Most** people / go about **changing** their lives / in the completely **wrong** way.\n- You **aren't** where you want to be / because you aren't the **person** / who **would** be there.\n- **Trust** only **movement**. / Life happens at the level of **events**, / not of **words**."
+     "md": "你的三個分數（來自你 12/4 唸 Dan Koe 文章的錄音分析）：\n- 發音準確 **93**\n- 流暢 **90**\n- 語調節奏 **77** ← 最低\n\n意思是：你的單音大多是對的，聽起來不自然的主因是**節奏**。\n\n**我在數字裡看到的：**\n- 連停頓一起算，你每分鐘約 113 個字。母語者朗讀大約 150 到 160。\n- 你最常在 **you** 前面停一下（前 20 分鐘有 12 次），也常在 and、to、that 前面停。這些是句子中間，不是該停的地方。\n- 有 11 個地方你唸到一半重來。\n- **最後 6 分鐘分數最低**（準確 93 → 90，節奏 77 → 73）。是累了，不是不會。\n\n**怎麼練：**\n1. 一句話先用 / 切成「意思的一塊」，只在 / 的地方換氣。\n2. 每一塊只有 1 到 2 個字唸重，其他的字唸輕、唸快。\n3. 一次練 5 分鐘就好，不要一口氣唸 20 分鐘。\n\n**切法示範**（/ 是可以換氣的地方，粗體唸重）：\n- **Most** people / go about **changing** their lives / in the completely **wrong** way.\n- You **aren't** where you want to be / because you aren't the **person** / who **would** be there.\n- **Trust** only **movement**. / Life happens at the level of **events**, / not of **words**."
     },
     {
      "type": "say",
@@ -734,7 +744,7 @@
     },
     {
      "type": "text",
-     "md": "**這篇你唸錯的生字**（Azure 聽成別的字，代表不是口音問題，是唸法記錯了）：\n- **psyche** /ˈsaɪki/：兩個音節，「賽-key」。你唸成 *site*。p 不發音。\n- **physique** /fɪˈziːk/：重音在後面，「fi-ZEEK」。你唸成 *physics*。\n- **pursuing** /pɚˈsuːɪŋ/：「per-SOO-ing」。你唸成 *presuming*。\n- **quit** /kwɪt/：要有 w。你唸成 *create*。\n- **utterly** /ˈʌtɚli/：「UH-ter-ly」。\n- **hypnotist** /ˈhɪpnətɪst/：重音在第一個音節。\n- **unhealthily**：un-HEL-thi-ly，四個音節，你少唸了最後的 -ly。"
+     "md": "**這篇你唸法記錯的生字：**\n- **psyche** /ˈsaɪki/：兩個音節，「賽-key」，p 不發音。你後面的 -key 只有 30 幾分，沒給原文時被聽成 *site*。\n- **physique** /fɪˈziːk/：重音在後面，「fi-ZEEK」。你最後的 -eek 只有 20 到 40 分，被聽成 *physics*。\n- **utterly** /ˈʌtɚli/：「UH-ter-ly」。開頭的母音是短的「ㄜ」，你只有 33 分。\n- **hypnotist** /ˈhɪpnətɪst/：重音在第一個音節。\n- **unhealthily**：un-HEL-thi-ly，四個音節，你少唸了最後的 -ly。"
     },
     {
      "type": "say",
@@ -743,12 +753,10 @@
      "items": [
       "psyche",
       "physique",
-      "pursuing",
-      "quit",
       "utterly",
       "hypnotist",
-      "unhealthily",
-      "extreme"
+      "hypnotized",
+      "unhealthily"
      ]
     },
     {
