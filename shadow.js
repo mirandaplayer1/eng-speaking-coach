@@ -464,7 +464,7 @@
   }
 
   /* ---------- 錄音跟讀：底部固定一列「上一句／重播／跟讀／結果／下一句」，結果開在獨立畫面 ---------- */
-  let recState = "idle", recErr = null; // idle | listening | processing | error
+  let recState = "idle", recErr = null; // idle | starting | listening | processing | error
   let det = null;                       // 結果畫面：{ i, result, hist, sel }
   let scores = {};                      // 句子 index -> 最近一次分數
   function playBlob(b, t0, t1) { try { player && player.pauseVideo(); } catch (e) {} App.playBlob(b, t0, t1); }
@@ -472,13 +472,13 @@
   function doRec() {
     if (!V || !V.lines.length) return;
     if (recState === "listening") { Azure.stop(); recState = "processing"; return drawBar(); }
-    if (recState === "processing") return;
+    if (recState === "processing" || recState === "starting") return;
     const i = sel(), text = V.lines[i].text;
     try { player && player.pauseVideo(); speechSynthesis.cancel(); } catch (e) {}
     App.stopAudio(); stopAt = null; after = null; if (cur < 0) { cur = i; highlight(true); }
     recErr = null;
     const demo = App.isDemo();
-    recState = "listening"; drawBar();
+    recState = "starting"; drawBar();
     Azure.assess(text, st => { recState = st; drawBar(); }, { demo })
       .then(async r => {
         if (demo) { recState = "idle"; drawBar(); if (V) showDetail(i, r, []); return; }
@@ -547,8 +547,8 @@
     const has = V.lines.length && !V.editing;
     b.hidden = !has;
     const pg = $("#sprog"); if (pg) pg.textContent = has ? `${cur < 0 ? "–" : cur + 1} / ${V.lines.length}${V.more ? "+" : ""}` : "";
-    const micCls = recState === "listening" ? "on" : recState === "processing" ? "wait" : "";
-    const status = recState === "listening" ? "正在聽…唸完按一下" : recState === "processing" ? "評分中…" : cur < 0 ? "先點一句，或直接跟讀第 1 句" : "跟讀這句・點單字查意思";
+    const micCls = recState === "listening" ? "on" : recState === "processing" || recState === "starting" ? "wait" : "";
+    const status = recState === "starting" ? "準備麥克風…先不要講" : recState === "listening" ? "請說。唸完停一下自動結束" : recState === "processing" ? "評分中…" : cur < 0 ? "先點一句，或直接跟讀第 1 句" : "跟讀這句・點單字查意思";
     b.innerHTML = `${recState === "error" && recErr ? `<div class="sbar-err"><b>${esc(recErr.message)}</b>${recErr.code === "no_key" || recErr.code === "bad_key" ? `<span><button class="pill" data-sset>去設定</button><button class="pill" data-sdemo>先用示範模式</button></span>` : ""}</div>` : ""}
       <div class="sh-bot s5"><button class="side" data-sprev${cur <= 0 ? " disabled" : ""}>${IC.prev}<span>上一句</span></button>
         <button class="side" data-replay>${IC.play}<span>重播</span></button>

@@ -171,10 +171,10 @@ function drawSheet() {
   else body = `<div class="cat-l" style="color:${c ? c.color : "var(--blue)"}">${esc(it.label || (c ? c.zh : "我的情境"))}</div>
     <div class="target${it.word ? " word" : ""}">${esc(it.t)}</div>${it.ipa ? `<p class="ipa"${it.word ? ' style="text-align:center"' : ""}>${esc(it.ipa)}</p>` : ""}
     <div class="listen"${it.word ? ' style="justify-content:center"' : ""}><button class="pill" data-say="0">${IC.spk}聽示範</button><button class="pill" data-say="1">${IC.slow}慢速</button></div>
-    ${st === "idle" ? (ses.hist && ses.hist.length ? histView(ses.hist) : `<div class="hint">AI 會先唸一次，聽完再按下面的麥克風跟著唸。唸完整句後停兩秒會自動結束，或按麥克風結束。你的聲音會存下來，之後可以跟示範對照。</div>`) : ""}
+    ${st === "idle" ? (ses.hist && ses.hist.length ? histView(ses.hist) : `<div class="hint">AI 會先唸一次，聽完再按下面的麥克風跟著唸。麥克風變紅、出現「請說」再開始唸。唸完停一下會自動結束，不用再按一次。你的聲音會存下來，之後可以跟示範對照。</div>`) : ""}
     ${st === "error" ? `<div class="fix"><h4>${esc(ses.err.message)}</h4>${ses.err.code === "no_key" || ses.err.code === "bad_key" ? `<div class="row"><button class="pill" data-gotab="settings">去設定</button><button class="pill" data-demo="1">先用示範模式</button></div>` : ""}</div>` : ""}`;
-  const micCls = st === "listening" ? "on" : st === "processing" ? "wait" : "";
-  const status = { listening: "正在聽…唸完按一下麥克風", processing: "評分中…", result: "", idle: ses.cue === "model" ? "AI 示範中…" : ses.cue === "you" ? "換你說，按麥克風" : "", error: "" }[st];
+  const micCls = st === "listening" ? "on" : st === "processing" || st === "starting" ? "wait" : "";
+  const status = { starting: "準備麥克風…先不要講", listening: "請說。唸完停一下就會自動結束", processing: "評分中…", result: "", idle: ses.cue === "model" ? "AI 示範中…" : ses.cue === "you" ? "換你說，按麥克風" : "", error: "" }[st];
   $("#sheet").innerHTML = `<div class="sh-top"><button class="x" data-close aria-label="關閉">×</button><div class="prog">${prog}</div></div>
   <div class="sh-body">${body}</div>
   <div class="sh-bot"><button class="side" data-say="0" aria-label="聽示範">${IC.spk}<span>示範</span></button>
@@ -223,13 +223,13 @@ function record(r) {
 }
 function doRecord() {
   if (ses.state === "listening") { Azure.stop(); ses.state = "processing"; return drawSheet(); }
-  if (ses.state === "processing") return;
+  if (ses.state === "processing" || ses.state === "starting") return;
   try { speechSynthesis.cancel(); } catch (e) {}
   stopAudio(); ses.cue = null;
   const ref = ses.items[ses.i].t;
   ses.sel = null;
   const demo = prefs.demo && !(Azure.getCreds() || {}).key;
-  ses.state = "listening"; drawSheet();
+  ses.state = "starting"; drawSheet();
   Azure.assess(ref, st => { if (ses) { ses.state = st; drawSheet(); } }, { demo })
     .then(async r => { if (!ses) return; if (demo) { ses.result = r; ses.state = "result"; return drawSheet(); } record(r); await saveRec(r); ses.hist = await recsFor(r.reference); ses.result = r; ses.state = "result"; drawSheet(); })
     .catch(e => { if (!ses || e.code === "aborted") return; ses.err = e; ses.state = "error"; drawSheet(); });

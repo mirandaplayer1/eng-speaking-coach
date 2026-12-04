@@ -59,9 +59,20 @@
     const src = ctx.createMediaStreamSource(stream);
     const proc = ctx.createScriptProcessor(4096, 1, 1);
     const ratio = ctx.sampleRate / 16000, chunks = [];
-    let onPcm = null;
+    let onPcm = null, onLive = null, onQuiet = null, live = false;
+    // 自己聽音量：知道「開始講了」和「講完停下來了」，不用等 Azure 的 2 秒，也不用按第二次
+    let waited = 0, noise = 0.01, loud = 0, spoke = 0, quiet = 0, endAfter = 1.2, minSpeech = 0, fired = false;
     proc.onaudioprocess = ev => {
       const x = ev.inputBuffer.getChannelData(0), n = Math.floor(x.length / ratio), out = new Int16Array(n);
+      let sq = 0; for (let i = 0; i < x.length; i++) sq += x[i] * x[i];
+      const rms = Math.sqrt(sq / x.length), dt = x.length / ctx.sampleRate;
+      // 麥克風真的有聲音進來了（不是全 0），這時候才叫使用者開始講。等超過 0.6 秒還是全 0 就不等了
+      if (!live && (rms > 0 || (waited += dt) > 0.6)) { live = true; if (onLive) onLive(); }
+      noise = Math.min(noise * 1.02 + 1e-5, Math.max(rms, 1e-4));           // 環境有多吵：跟著最小音量走，慢慢往上放
+      if (rms > Math.max(0.012, noise * 3)) { loud += dt; quiet = 0; if (loud > 0.15) spoke += dt; }
+      else { loud = 0; quiet += dt; }
+      // 講過話、又安靜夠久：講完了。句子還沒唸到一半就停下來的話，多等一下（可能只是在想）
+      if (!fired && onQuiet && spoke > 0.3 && quiet > (spoke < minSpeech ? 2 : endAfter)) { fired = true; onQuiet(); }
       for (let i = 0; i < n; i++) {
         const st = Math.floor(i * ratio), en = Math.min(x.length, Math.floor((i + 1) * ratio));
         let sum = 0; for (let j = st; j < en; j++) sum += x[j];
@@ -79,7 +90,7 @@
       stream.getTracks().forEach(t => t.stop());
       try { ctx.close(); } catch (e) {}
     }
-    return { chunks, close, set onPcm(f) { onPcm = f; } };
+    return { chunks, close, set onPcm(f) { onPcm = f; }, set onLive(f) { onLive = f; if (live && f) f(); }, set onQuiet(f) { onQuiet = f; }, set minSpeech(v) { minSpeech = v; } };
   }
 
   function toWav(chunks) {
@@ -92,7 +103,9 @@
     return new Blob([buf], { type: "audio/wav" });
   }
 
-  // 開始錄音並評分。onState("listening" | "processing")。說完停頓約 2 秒會自動結束。
+  // 開始錄音並評分。onState("listening" | "processing")。
+  // 呼叫的人先把畫面設成 "starting"（準備麥克風）；麥克風真的開始收音才會通知 "listening"，這樣開頭不會被切掉。
+  // 說完停約 1.2 秒會自動結束（自己聽音量判斷），也可以按一下結束。
   // 回傳評分結果，另外帶 audio（WAV Blob）讓你回放。
   async function assess(reference, onState, opt) {
     if (opt && opt.demo) return assessDemo(reference, onState);
@@ -121,9 +134,11 @@
         return reject({ code: "setup", message: "Azure 設定有誤：" + (e && e.message || e) });
       }
       mic.onPcm = b => { try { push.write(b); } catch (e) {} };
+      mic.minSpeech = reference.split(/\s+/).length * 0.25;
+      mic.onQuiet = () => { if (current) { onState && onState("processing"); current.stop(); } };
       const finish = () => { mic.onPcm = null; mic.close(); try { push.close(); } catch (e) {} current = null; try { reco.close(); } catch (e) {} };
       current = { stop: () => { mic.onPcm = null; try { push.close(); } catch (e) {} }, abort: () => { finish(); reject({ code: "aborted", message: "已取消" }); } };
-      onState && onState("listening");
+      mic.onLive = () => { onState && onState("listening"); };
       reco.speechEndDetected = () => { onState && onState("processing"); mic.onPcm = null; };
       reco.recognizeOnceAsync(
         result => {
@@ -159,7 +174,9 @@
       const done = () => { clearTimeout(timer); current = null; const audio = toWav(mic.chunks); mic.close(); return audio; };
       const finish = () => { onState && onState("processing"); const audio = done(); setTimeout(() => mock(reference).then(r => { r.audio = audio; resolve(r); }), 500); };
       current = { stop: finish, abort: () => { done(); reject({ code: "aborted", message: "已取消" }); } };
-      onState && onState("listening");
+      mic.onLive = () => { onState && onState("listening"); };
+      mic.minSpeech = reference.split(/\s+/).length * 0.25;
+      mic.onQuiet = () => { if (current) finish(); };
       timer = setTimeout(finish, (reference.split(/\s+/).length * 0.6 + 3) * 1000);
     });
   }
