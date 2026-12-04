@@ -8,12 +8,12 @@ iPhone Safari 可用的英文發音練習工具。用 Azure Speech Pronunciation
 - `app.js` / `style.css`：介面
 - `vendor/speech-sdk.min.js`：Microsoft Cognitive Services Speech SDK 1.40.0（MIT，見 `vendor/SPEECH-SDK-LICENSE`）
 
-Azure 金鑰在「設定」頁輸入，只存在瀏覽器 localStorage，不會進到 repo，也不會同步到帳號。
+Azure 金鑰在「設定」頁輸入，存在瀏覽器 localStorage，登入後跟著帳號同步（資料庫規則只讓本人讀），不會進到 repo。
 
 ## 帳號同步（`sync.js`）
-- 在「設定」頁用 Email 加密碼登入（帳號和密碼在 Supabase 後台開，App 裡不能自己註冊）。
-- 會同步：我的影片、字幕（含改過的字和翻譯）、分數和練習紀錄、每日課程進度、設定。
-- 不同步：錄音、Azure 金鑰、單字卡快取。
+- 一打開 App 先登入（Email 加密碼），登入並同步完才進 App。帳號和密碼在 Supabase 後台開，App 裡不能自己註冊。
+- 會同步：我的影片、字幕（含改過的字和翻譯）、分數和練習紀錄、每日課程進度、設定、Azure 金鑰。
+- 不同步：錄音、單字卡快取。
 - 做法：App 照舊讀寫 localStorage，`sync.js` 把變動的 key 傳到 Supabase 的 `shadowlearn_kv`（一個 key 一列，新的蓋舊的）。
 - 資料庫：Supabase 專案 `reader`（跟另一個 App 共用），只用 `shadowlearn_` 開頭的表。
 - 誰能用：`shadowlearn_allowed_emails` 這張表裡的信箱。要加人：在 Supabase 的 SQL Editor 跑 `insert into shadowlearn_allowed_emails (email) values ('小寫信箱');`，再到 Authentication → Users 幫他建帳號（這個專案關掉了自行註冊）。

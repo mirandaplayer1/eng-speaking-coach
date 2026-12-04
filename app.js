@@ -136,7 +136,7 @@ function vSettings() {
   ${window.Sync ? Sync.card() : ""}
   <div class="hero">
     <h3 style="font-size:20px">Azure 語音金鑰</h3>
-    <p>發音評分用 Azure Speech。金鑰只存在這台手機，不會上傳到任何地方。</p>
+    <p>發音評分用 Azure Speech。金鑰跟著你的帳號，換手機登入就有，只有你讀得到。</p>
     <div class="field"><label for="key">金鑰（Key）</label><input id="key" type="password" autocomplete="off" value="${esc(c.key || "")}" placeholder="貼上 KEY 1"></div>
     <div class="field"><label for="region">區域（Region）</label><select id="region">${regions.map(([v, n]) => `<option value="${v}"${(c.region || "eastasia") === v ? " selected" : ""}>${n}</option>`).join("")}</select></div>
     <button class="big" id="savekey">儲存並測試</button>
@@ -292,7 +292,11 @@ window.addEventListener("sync-pulled", () => {
   stats = load("stats", { ph: {}, items: {}, days: {} }); myVids = load("my-videos", []); prefs = load("prefs", prefs);
   if (!ses && $("#shadow").hidden && $("#lesson").hidden && S.tab !== "settings") render();
 });
-window.addEventListener("sync-auth", () => { if (!ses && S.tab === "stats") render(); });
+// 登入或登出：資料換人了，全部重讀再畫
+window.addEventListener("sync-auth", () => {
+  stats = load("stats", { ph: {}, items: {}, days: {} }); myVids = load("my-videos", []); prefs = load("prefs", prefs);
+  if (!ses && $("#shadow").hidden && $("#lesson").hidden) render();
+});
 window.App = { drill: items => start(0, items), resultView, histView, saveRec, recsFor, record, playBlob, stopAudio, say, toast, cls, isDemo: () => prefs.demo && !(Azure.getCreds() || {}).key, hasKey: () => !!(Azure.getCreds() || {}).key, goSettings: () => { S.tab = "settings"; render(); }, setDemo: v => { prefs.demo = v; store("prefs", prefs); } };
 // 以前沒有金鑰會自動開示範模式，結果錄音直接跳假分數。改成不自動開：沒有金鑰時清楚說要先設定，示範模式只在使用者自己選的時候用。
 if (prefs.v !== 2) { if (!(Azure.getCreds() || {}).key) prefs.demo = false; prefs.v = 2; store("prefs", prefs); }

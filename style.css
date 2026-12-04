@@ -223,3 +223,8 @@ input,select{font:16px "Noto Sans TC",sans-serif;padding:12px;border:1px solid v
 .s5 .side{width:auto;flex:1;max-width:72px}
 .s5 .side:disabled{opacity:.35}
 .sbar>.status{margin:4px 0 0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+
+/* 登入畫面：沒登入時蓋住整個 App */
+#gate{position:fixed;inset:0;z-index:1000;background:var(--bg);overflow:auto;padding:calc(env(safe-area-inset-top) + 48px) 20px 40px}
+.gate-in{max-width:440px;margin:0 auto}
+.gate-in h1{margin:0 0 20px}
