@@ -500,6 +500,271 @@
   },
   {
    "date": "2026-12-05",
+   "kind": "發音",
+   "title": "你的 TH：that 不要變成 let",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "**這是你錄音裡分數最低的音**（來自你 12/4 唸 Dan Koe 文章的錄音分析）。\n\n你唸了 224 次 /ð/（the、that、they 的開頭），平均 82 分，其他音大多 90 分以上。\n\n特別的是：你不是唸成 d 或 z，你是唸成 **L**。Azure 把你的句子聽成這樣：\n- that goal → 聽成 *let go*\n- those → 聽成 *lose*\n- they were → 聽成 *late we're*\n- that led → 聽成 *they lead*\n\n**為什麼會變 L：** 你的舌尖有往前，但是頂到上排牙齒後面的肉就停了，那是 L 的位置。\n\n**怎麼改：**\n1. 舌尖再往前一點，伸到上下門牙中間，輕輕咬住。\n2. 舌頭兩邊不要放鬆讓氣流過去（那樣就是 L）。氣要從舌尖和牙齒中間擠出來。\n3. 摸喉嚨，要有震動。"
+    },
+    {
+     "type": "say",
+     "title": "最小對立：左邊 TH，右邊 L，要明顯不同",
+     "words": true,
+     "items": [
+      "they",
+      "lay",
+      "those",
+      "lows",
+      "then",
+      "Len",
+      "there",
+      "lair",
+      "though",
+      "low"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "你唸錯的那幾句（慢慢唸，每個 TH 都咬到舌尖）",
+     "items": [
+      "In this case, that goal could be to protect yourself.",
+      "This isn't one of those letters that you read through and forget about.",
+      "They can't see themselves living any other way.",
+      "They create these resolutions because everyone else does."
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "用 that、those、they、then 各寫一句跟你工作有關的話，然後唸出來評分。",
+     "speak": true,
+     "sample": [
+      "That feature is the one they asked for.",
+      "Those numbers look better than last month.",
+      "They tested it, and then they shipped it."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "發音",
+   "title": "goal 和 toward：別人聽成 go 和 tourist",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "這篇文章的關鍵字是 **goal**，你唸了 16 次。有幾次 Azure 聽成別的字（來自你 12/4 唸 Dan Koe 文章的錄音分析）：\n- goal → 聽成 *gold*、*go*、*goes*\n- goals → 聽成 *girls*\n- toward → 5 次都沒聽對（聽成 *tourist*、*total*、*tord*）\n- level → 聽成 *label*\n- take the → 聽成 *tail*\n\n**問題一：母音後面的 L（暗 L）。** goal、level、people、cycle 最後的 L，你的舌尖沒有上去，變成一個「歐」的母音。\n- 唸完 /oʊ/ 之後，舌尖要真的頂到上排牙齒後面，停住。\n- goal 是兩拍的感覺：go + ul。\n\n**問題二：toward。** 它只有一個重音，美式唸 **/tɔːrd/**（像 *tord*，一個音節），或 /təˈwɔːrd/。不要唸成 to-war-d 三段，也不要加 -ist。"
+    },
+    {
+     "type": "say",
+     "title": "暗 L：最後舌尖要頂上去",
+     "words": true,
+     "items": [
+      "go",
+      "goal",
+      "goals",
+      "gold",
+      "level",
+      "label",
+      "people",
+      "cycle",
+      "tail",
+      "tell"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "toward：一個重音，像 tord",
+     "items": [
+      "Toward.",
+      "Toward the goal.",
+      "Move toward it.",
+      "Every action moves you toward a goal."
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子",
+     "items": [
+      "Life happens at the level of events, not of words.",
+      "The life you want lies within a specific level of mind.",
+      "I've quit ten times more goals than I've achieved."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "發音",
+   "title": "短母音 /ɛ/：shred 不是 shade",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "你的短母音 **/ɛ/**（bed 的母音）會跑掉（來自你 12/4 唸 Dan Koe 文章的錄音分析）。Azure 聽成這樣：\n- shred → *shade*\n- level → *label*\n- led → *lead*\n- gets → *gas*\n- fact → *fat*（這個是 /æ/ 後面的 ct 不見了）\n\n另外兩組也混在一起：\n- least → *list*，itch → *each*（長短 i 兩個方向都錯過）\n- rotting → *routing*，not → *now*（/ɑ/ 滑成 /aʊ/）\n\n**怎麼改 /ɛ/：**\n1. 嘴巴開一半，嘴角不要往兩邊拉。\n2. 很短，唸完就停，**不要滑到「ㄟ一」**。滑過去就變成 /eɪ/（shade、label）。\n3. 嘴巴開太大就變成 /æ/（gas、bad）。\n\n記法：/ɛ/ 短、不動；/eɪ/ 長、會滑；/æ/ 嘴巴最大。"
+    },
+    {
+     "type": "say",
+     "title": "三個一組：/ɛ/ － /eɪ/ － /æ/",
+     "words": true,
+     "items": [
+      "shred",
+      "shade",
+      "led",
+      "laid",
+      "lad",
+      "get",
+      "gate",
+      "gas",
+      "bed",
+      "bade",
+      "bad",
+      "level",
+      "label"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "長短 i 和 /ɑ/",
+     "words": true,
+     "items": [
+      "least",
+      "list",
+      "each",
+      "itch",
+      "not",
+      "now",
+      "rotting",
+      "routing"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子",
+     "items": [
+      "The bodybuilder gets shredded for a competition.",
+      "You scratch your nose because you want to make the itch go away.",
+      "At the very least, read it to the end.",
+      "It's not what you say, it's what you do."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "發音",
+   "title": "字尾掉了，意思就反了：can't、-ed、-ct",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "你的子音在字的開頭 91 分，在字尾 89 分，字尾有兩個子音連在一起時掉到 86 分（來自你 12/4 唸 Dan Koe 文章的錄音分析）。分數差不多，但是**掉的那幾個剛好會改變意思**：\n- **can't → 聽成 can**（2 次）。意思完全相反。\n- disciplined → *discipline*，you've → *you*，aren't → *art*\n- last → *lasts*，thing → *things*（多加了 s）\n- **-ct 結尾最弱**：predict 19 分、predictive 14 分、predictable 36 分、accurate 13 分。k 和 t 兩個都要有。\n- **字尾 m 變成 n**：from、them、themselves、seem（8 次）。\n\n**怎麼改：**\n1. can't：母音 /æ/ 拉長、唸重，最後舌尖頂住停一下。can 在句子裡是很輕的 /kən/。靠輕重分，不是靠 t。\n2. -ct：先在喉嚨後面卡住（k），再舌尖彈一下（t）。predict = pre-DIK-t。\n3. 字尾 m：**嘴唇閉起來**再結束。嘴巴開著就是 n。"
+    },
+    {
+     "type": "say",
+     "title": "can 輕、can't 重",
+     "items": [
+      "I can do it.",
+      "I can't do it.",
+      "They can see it.",
+      "They can't see themselves living any other way."
+     ]
+    },
+    {
+     "type": "say",
+     "title": "-ct 和 -ed：兩個子音都要聽得到",
+     "words": true,
+     "items": [
+      "fact",
+      "effect",
+      "predict",
+      "predictable",
+      "predictive",
+      "productive",
+      "accurate",
+      "disciplined",
+      "conditioned",
+      "accepted"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "字尾 m：嘴唇閉起來",
+     "words": true,
+     "items": [
+      "from",
+      "them",
+      "seem",
+      "same",
+      "themselves",
+      "sun",
+      "some",
+      "then",
+      "them"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子",
+     "items": [
+      "The mind evolves through predictable stages over time.",
+      "My own lifestyle seems a bit extreme and disciplined.",
+      "They were conditioned by the culturally accepted ideas of success.",
+      "Protect yourself from the judgment that comes from sharing your work."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "口說",
+   "title": "節奏是你最大的進步空間（加上這篇的生字）",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "你的三個分數（來自你 12/4 唸 Dan Koe 文章的錄音分析）：\n- 發音準確 **95**\n- 流暢 **92**\n- 語調節奏 **79** ← 最低\n\n意思是：你的單音大多是對的，聽起來不自然的主因是**節奏**，不是發音。\n\n**我在數字裡看到的：**\n- 你每分鐘 116 個字。母語者朗讀大約 150 到 160。\n- 你最常在 **you** 前面停一下（12 次），也常在 and、to、that 前面停。這些是句子中間，不是該停的地方。\n- 唸到第 5 到 15 分鐘時分數掉最多（準確 95 → 90，流暢 94 → 87），最後又回來。是累了，不是不會。\n\n**怎麼練：**\n1. 一句話先用 / 切成「意思的一塊」，只在 / 的地方換氣。\n2. 每一塊只有 1 到 2 個字唸重，其他的字唸輕、唸快。\n3. 一次練 5 分鐘就好，不要一口氣唸 20 分鐘。\n\n**切法示範**（/ 是可以換氣的地方，粗體唸重）：\n- **Most** people / go about **changing** their lives / in the completely **wrong** way.\n- You **aren't** where you want to be / because you aren't the **person** / who **would** be there.\n- **Trust** only **movement**. / Life happens at the level of **events**, / not of **words**."
+    },
+    {
+     "type": "say",
+     "title": "照上面的切法唸：一塊一口氣，塊和塊中間才停",
+     "items": [
+      "Most people go about changing their lives in the completely wrong way.",
+      "You aren't where you want to be because you aren't the person who would be there.",
+      "If you want a specific outcome in life, you must have the lifestyle that creates the outcome.",
+      "Trust only movement. Life happens at the level of events, not of words."
+     ]
+    },
+    {
+     "type": "text",
+     "md": "**這篇你唸錯的生字**（Azure 聽成別的字，代表不是口音問題，是唸法記錯了）：\n- **psyche** /ˈsaɪki/：兩個音節，「賽-key」。你唸成 *site*。p 不發音。\n- **physique** /fɪˈziːk/：重音在後面，「fi-ZEEK」。你唸成 *physics*。\n- **pursuing** /pɚˈsuːɪŋ/：「per-SOO-ing」。你唸成 *presuming*。\n- **quit** /kwɪt/：要有 w。你唸成 *create*。\n- **utterly** /ˈʌtɚli/：「UH-ter-ly」。\n- **hypnotist** /ˈhɪpnətɪst/：重音在第一個音節。\n- **unhealthily**：un-HEL-thi-ly，四個音節，你少唸了最後的 -ly。"
+    },
+    {
+     "type": "say",
+     "title": "生字",
+     "words": true,
+     "items": [
+      "psyche",
+      "physique",
+      "pursuing",
+      "quit",
+      "utterly",
+      "hypnotist",
+      "unhealthily",
+      "extreme"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "生字放回句子",
+     "items": [
+      "People try to change their lives and utterly fail almost every time.",
+      "You may never have met a professional hypnotist.",
+      "The bodybuilder has to grind to eat unhealthily.",
+      "We will dig deep into your psyche."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
    "kind": "文法",
    "title": "可數 vs 不可數",
    "blocks": [
@@ -583,7 +848,7 @@
    ]
   },
   {
-   "date": "2026-12-06",
+   "date": "2026-12-11",
    "kind": "發音",
    "title": "長短母音 ship / sheep",
    "blocks": [
@@ -618,7 +883,7 @@
    ]
   },
   {
-   "date": "2026-12-07",
+   "date": "2026-12-12",
    "kind": "口說",
    "title": "開會時禮貌地同意和反對",
    "blocks": [
@@ -647,7 +912,7 @@
    ]
   },
   {
-   "date": "2026-12-08",
+   "date": "2026-12-13",
    "kind": "發音",
    "title": "V 和 W",
    "blocks": [
@@ -681,7 +946,7 @@
    ]
   },
   {
-   "date": "2026-12-09",
+   "date": "2026-12-14",
    "kind": "文法",
    "title": "第三人稱單數的 s",
    "blocks": [
@@ -760,7 +1025,7 @@
    ]
   },
   {
-   "date": "2026-12-10",
+   "date": "2026-12-15",
    "kind": "發音",
    "title": "重音：PROject 和 proJECT",
    "blocks": [
