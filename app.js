@@ -34,6 +34,13 @@ function say(t, slow, then) {
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; if (voice) u.voice = voice; u.rate = (slow ? .7 : 1) * prefs.rate; if (then) u.onend = () => setTimeout(then, 350); speechSynthesis.speak(u); } catch (e) { toast("這台裝置不能播放示範語音"); }
 }
 
+// 每一題先由 AI 唸一次，唸完提示換你說（設定裡可以關掉）
+function modelFirst() {
+  if (!ses || prefs.autoplay === false) return;
+  const i = ses.i; ses.cue = "model"; drawSheet();
+  say(ses.items[i].t, false, () => { if (ses && ses.i === i && ses.cue === "model") { ses.cue = "you"; if (ses.state === "idle") drawSheet(); } });
+}
+
 /* ---------- 我的錄音：IndexedDB 保存，每句留最近 10 次 ---------- */
 const player = new Audio(); let playUrl = null, playEnd = null;
 player.addEventListener("timeupdate", () => { if (playEnd != null && player.currentTime >= playEnd) { player.pause(); playEnd = null; } });
@@ -139,6 +146,7 @@ function vSettings() {
   <p class="mute">Free F0 每月 5 小時音訊免費，每天練 10 分鐘大約剛好。</p>
   <h2>其他</h2>
   <div class="field"><label for="rate">示範語速</label><select id="rate">${[[.8, "慢"], [1, "正常"], [1.15, "快"]].map(([v, n]) => `<option value="${v}"${prefs.rate == v ? " selected" : ""}>${n}</option>`).join("")}</select></div>
+  <label class="item" style="cursor:pointer"><span>每題先由 AI 唸一次</span><input type="checkbox" id="autoplay" style="width:24px;height:24px"${prefs.autoplay !== false ? " checked" : ""}></label>
   <label class="item" style="cursor:pointer"><span>示範模式（沒有金鑰時，用假的分數先試用）</span><input type="checkbox" id="demo" style="width:24px;height:24px"${prefs.demo ? " checked" : ""}></label>
   <button class="big secondary" id="reset" style="margin-top:14px">清除練習紀錄</button>`;
 }
@@ -150,7 +158,7 @@ function render() {
 /* ---------- 練習畫面 ---------- */
 function start(i, items) {
   ses = { items: items || itemsFor(S.cat, S.kind), i, state: "idle", result: null, sel: null };
-  $("#sheet").hidden = false; $("#tabs").hidden = true; drawSheet(); loadHist();
+  $("#sheet").hidden = false; $("#tabs").hidden = true; drawSheet(); loadHist(); modelFirst();
 }
 async function loadHist() { if (!ses) return; const ref = ses.items[ses.i].t, h = await recsFor(ref); if (ses && ses.items[ses.i].t === ref && ses.state === "idle") { ses.hist = h; drawSheet(); } }
 function close() { Azure.cancel(); stopAudio(); ses = null; $("#sheet").hidden = true; const inLesson = !$("#lesson").hidden; $("#tabs").hidden = inLesson; if (inLesson) window.dispatchEvent(new Event("drill-closed")); else render(); }
@@ -162,10 +170,10 @@ function drawSheet() {
   else body = `<div class="cat-l" style="color:${c ? c.color : "var(--blue)"}">${esc(it.label || (c ? c.zh : "我的情境"))}</div>
     <div class="target${it.word ? " word" : ""}">${esc(it.t)}</div>${it.ipa ? `<p class="ipa"${it.word ? ' style="text-align:center"' : ""}>${esc(it.ipa)}</p>` : ""}
     <div class="listen"${it.word ? ' style="justify-content:center"' : ""}><button class="pill" data-say="0">${IC.spk}聽示範</button><button class="pill" data-say="1">${IC.slow}慢速</button></div>
-    ${st === "idle" ? (ses.hist && ses.hist.length ? histView(ses.hist) : `<div class="hint">先聽一次，再按下面的麥克風唸出來。唸完整句後停兩秒會自動結束，或按麥克風結束。你的聲音會存下來，之後可以跟示範對照。</div>`) : ""}
+    ${st === "idle" ? (ses.hist && ses.hist.length ? histView(ses.hist) : `<div class="hint">AI 會先唸一次，聽完再按下面的麥克風跟著唸。唸完整句後停兩秒會自動結束，或按麥克風結束。你的聲音會存下來，之後可以跟示範對照。</div>`) : ""}
     ${st === "error" ? `<div class="fix"><h4>${esc(ses.err.message)}</h4>${ses.err.code === "no_key" || ses.err.code === "bad_key" ? `<div class="row"><button class="pill" data-gotab="settings">去設定</button><button class="pill" data-demo="1">先用示範模式</button></div>` : ""}</div>` : ""}`;
   const micCls = st === "listening" ? "on" : st === "processing" ? "wait" : "";
-  const status = { listening: "正在聽…唸完停一下", processing: "評分中…", result: "", idle: "", error: "" }[st];
+  const status = { listening: "正在聽…唸完按一下麥克風", processing: "評分中…", result: "", idle: ses.cue === "model" ? "AI 示範中…" : ses.cue === "you" ? "換你說，按麥克風" : "", error: "" }[st];
   $("#sheet").innerHTML = `<div class="sh-top"><button class="x" data-close aria-label="關閉">×</button><div class="prog">${prog}</div></div>
   <div class="sh-body">${body}</div>
   <div class="sh-bot"><button class="side" data-say="0" aria-label="聽示範">${IC.spk}<span>示範</span></button>
@@ -195,7 +203,7 @@ function resultView(r, st, lb) {
   }
   const prosNote = s.pros != null && s.pros < 70 ? `<div class="fix" style="border-left-color:var(--mid)"><h4>語調 ${s.pros} 分：太平了</h4><p>${esc(TIPS["ə"].how)} 重音節拉長、音高一點，其他音節輕輕帶過。</p></div>` : "";
   const cmp = r.audio ? `<div class="cmp"><button class="pill" data-mine>${IC.play2}我的整句</button><button class="pill" data-say="0">${IC.spk}${lb.model}整句</button><button class="pill" data-ab>${IC.ab}${lb.model}→我</button></div>` : "";
-  return `${r.demo ? `<span class="demo">示範結果，不是你的聲音</span>` : ""}<div class="res-top">${ring}<div class="subs">${subs}</div></div>${cmp}
+  return `${r.demo ? `<span class="demo">示範模式：分數是假的，設定金鑰才會真的評分</span>` : ""}<div class="res-top">${ring}<div class="subs">${subs}</div></div>${cmp}
   <div class="words">${words}</div><p class="mute" style="margin:0">點任一個字看每個音的分數</p>${detail}${prosNote}
   ${r.heard && !r.demo ? `<p class="heard">Azure 聽到：${esc(r.heard)}</p>` : ""}
   ${st.hist && st.hist.length ? histView(st.hist) : ""}`;
@@ -216,16 +224,13 @@ function doRecord() {
   if (ses.state === "listening") { Azure.stop(); ses.state = "processing"; return drawSheet(); }
   if (ses.state === "processing") return;
   try { speechSynthesis.cancel(); } catch (e) {}
-  stopAudio();
+  stopAudio(); ses.cue = null;
   const ref = ses.items[ses.i].t;
   ses.sel = null;
-  if (prefs.demo && !(Azure.getCreds() || {}).key) {
-    ses.state = "processing"; drawSheet();
-    return setTimeout(() => Azure.mock(ref).then(r => { ses.result = r; ses.state = "result"; drawSheet(); }), 700);
-  }
+  const demo = prefs.demo && !(Azure.getCreds() || {}).key;
   ses.state = "listening"; drawSheet();
-  Azure.assess(ref, st => { if (ses) { ses.state = st; drawSheet(); } })
-    .then(async r => { if (!ses) return; record(r); await saveRec(r); ses.hist = await recsFor(r.reference); ses.result = r; ses.state = "result"; drawSheet(); })
+  Azure.assess(ref, st => { if (ses) { ses.state = st; drawSheet(); } }, { demo })
+    .then(async r => { if (!ses) return; if (demo) { ses.result = r; ses.state = "result"; return drawSheet(); } record(r); await saveRec(r); ses.hist = await recsFor(r.reference); ses.result = r; ses.state = "result"; drawSheet(); })
     .catch(e => { if (!ses || e.code === "aborted") return; ses.err = e; ses.state = "error"; drawSheet(); });
 }
 
@@ -270,10 +275,11 @@ document.addEventListener("click", e => {
   if (d.gotab) { close(); if (window.Lesson) Lesson.close(); S.tab = d.gotab; render(); return; }
   if (d.demo) { prefs.demo = true; store("prefs", prefs); ses.state = "idle"; doRecord(); return; }
   if (t.id === "rec") return doRecord();
-  if (t.id === "nextq") { Azure.cancel(); if (ses.i + 1 >= ses.items.length) { toast("這組練完了"); return close(); } ses.i++; ses.state = "idle"; ses.result = null; ses.hist = null; stopAudio(); drawSheet(); loadHist(); return; }
+  if (t.id === "nextq") { Azure.cancel(); if (ses.i + 1 >= ses.items.length) { toast("這組練完了"); return close(); } ses.i++; ses.state = "idle"; ses.result = null; ses.hist = null; modelFirst(); stopAudio(); drawSheet(); loadHist(); return; }
 });
 document.addEventListener("change", e => {
   if (e.target.id === "rate") { prefs.rate = +e.target.value; store("prefs", prefs); }
+  if (e.target.id === "autoplay") { prefs.autoplay = e.target.checked; store("prefs", prefs); }
   if (e.target.id === "demo") { prefs.demo = e.target.checked; store("prefs", prefs); }
 });
 document.addEventListener("keydown", e => { if (e.target.id === "vurl" && e.key === "Enter") $("#vadd").click(); });
@@ -281,8 +287,8 @@ document.addEventListener("keydown", e => { if (e.target.id === "vurl" && e.key 
 window.addEventListener("shadow-title", e => { const v = myVids.find(x => x.id === e.detail.id); if (v && e.detail.title && v.title !== e.detail.title) { v.title = e.detail.title; store("my-videos", myVids); if (S.tab === "videos") render(); } });
 window.addEventListener("shadow-scored", e => { record(e.detail); });
 window.App = { drill: items => start(0, items), resultView, histView, saveRec, recsFor, record, playBlob, stopAudio, say, toast, cls, isDemo: () => prefs.demo && !(Azure.getCreds() || {}).key, hasKey: () => !!(Azure.getCreds() || {}).key, goSettings: () => { S.tab = "settings"; render(); }, setDemo: v => { prefs.demo = v; store("prefs", prefs); } };
-// 第一次打開不再擋在設定頁：沒有金鑰就預設示範模式，首頁上方清楚標示
-if (!(Azure.getCreds() || {}).key && load("prefs", null) === null) { prefs.demo = true; store("prefs", prefs); }
+// 以前沒有金鑰會自動開示範模式，結果錄音直接跳假分數。改成不自動開：沒有金鑰時清楚說要先設定，示範模式只在使用者自己選的時候用。
+if (prefs.v !== 2) { if (!(Azure.getCreds() || {}).key) prefs.demo = false; prefs.v = 2; store("prefs", prefs); }
 window.addEventListener("lessons-ready", () => { if (S.tab === "practice" && !ses) render(); });
 render();
 })();

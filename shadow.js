@@ -168,13 +168,11 @@
     try { player && player.pauseVideo(); speechSynthesis.cancel(); } catch (e) {}
     App.stopAudio(); stopAt = null; if (cur < 0) { cur = i; highlight(true); }
     recErr = null;
-    if (App.isDemo()) {
-      recState = "processing"; drawBar();
-      return setTimeout(() => Azure.mock(text).then(r => { recState = "idle"; drawBar(); showDetail(i, r, []); }), 700);
-    }
+    const demo = App.isDemo();
     recState = "listening"; drawBar();
-    Azure.assess(text, st => { recState = st; drawBar(); })
+    Azure.assess(text, st => { recState = st; drawBar(); }, { demo })
       .then(async r => {
+        if (demo) { recState = "idle"; drawBar(); return showDetail(i, r, []); }
         App.record(r); await App.saveRec(r);
         const hist = await App.recsFor(text);
         scores[i] = r.scores.pron; recState = "idle"; drawBar(); drawLine(i);

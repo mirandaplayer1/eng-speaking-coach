@@ -94,7 +94,8 @@
 
   // 開始錄音並評分。onState("listening" | "processing")。說完停頓約 2 秒會自動結束。
   // 回傳評分結果，另外帶 audio（WAV Blob）讓你回放。
-  async function assess(reference, onState) {
+  async function assess(reference, onState, opt) {
+    if (opt && opt.demo) return assessDemo(reference, onState);
     const creds = getCreds();
     if (!creds || !creds.key || !creds.region) throw { code: "no_key", message: "先到「設定」貼上 Azure 金鑰。" };
     if (!SDK) throw { code: "no_sdk", message: "語音元件沒有載入，重新整理頁面。" };
@@ -147,6 +148,21 @@
   // 使用者按停止：送出目前的聲音去評分
   function stop() { if (current) current.stop(); }
   function cancel() { if (current) current.abort(); }
+
+  // 示範模式：跟真的一樣錄音（可以回放自己的聲音），只是分數是假的。按一下結束，或時間到自動結束。
+  async function assessDemo(reference, onState) {
+    let mic;
+    try { mic = await openMic(); }
+    catch (e) { throw { code: "mic", message: "麥克風沒有被允許。到 iPhone 設定 › Safari › 麥克風 打開，再重新整理。" }; }
+    return new Promise((resolve, reject) => {
+      let timer;
+      const done = () => { clearTimeout(timer); current = null; const audio = toWav(mic.chunks); mic.close(); return audio; };
+      const finish = () => { onState && onState("processing"); const audio = done(); setTimeout(() => mock(reference).then(r => { r.audio = audio; resolve(r); }), 500); };
+      current = { stop: finish, abort: () => { done(); reject({ code: "aborted", message: "已取消" }); } };
+      onState && onState("listening");
+      timer = setTimeout(finish, (reference.split(/\s+/).length * 0.6 + 3) * 1000);
+    });
+  }
 
   // 示範用：沒有金鑰時產生一份逼真的結果，讓介面可以先試。
   function mock(reference) {
