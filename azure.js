@@ -126,7 +126,8 @@
         const pac = new SDK.PronunciationAssessmentConfig(reference, SDK.PronunciationAssessmentGradingSystem.HundredMark, SDK.PronunciationAssessmentGranularity.Phoneme, true);
         pac.phonemeAlphabet = "IPA";
         pac.nbestPhonemeCount = 5;
-        pac.enableProsodyAssessment = true;
+        // 語調（節奏、輕重、音高起伏）要有一整句才評得出來。只有一兩個字時分數不準，還會把總分拉低，所以不評。
+        pac.enableProsodyAssessment = reference.trim().split(/\s+/).length > 2;
         reco = new SDK.SpeechRecognizer(sc, ac);
         pac.applyTo(reco);
       } catch (e) {
@@ -200,7 +201,7 @@
       return { w: W, score, err: score < 60 ? "Mispronunciation" : "None", phon };
     });
     const acc = Math.round(words.reduce((a, b) => a + b.score, 0) / words.length);
-    return Promise.resolve({ reference, heard: reference, demo: true, words, scores: { pron: acc - 3, acc, flu: 84, comp: 100, pros: 71 } });
+    return Promise.resolve({ reference, heard: reference, demo: true, words, scores: { pron: acc - 3, acc, flu: 84, comp: 100, pros: words.length > 2 ? 71 : null } });
   }
 
   window.Azure = { assess, stop, cancel, mock, getCreds, setCreds, _openMic: openMic, _toWav: toWav };
