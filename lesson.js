@@ -123,6 +123,7 @@
     writes[k] = e.target.value; store("lesson-writes", writes);
     const b = e.target.parentElement.querySelector("[data-wsay]"); if (b) b.disabled = !e.target.value.trim();
   });
+  window.addEventListener("sync-auth", () => { done = load("lesson-done", {}); writes = load("lesson-writes", {}); });
   window.addEventListener("sync-pulled", () => { done = load("lesson-done", done); writes = load("lesson-writes", writes); });
   window.addEventListener("drill-closed", () => { if (idx >= 0 && !$("#lesson").hidden) document.getElementById("tabs").hidden = true; });
 

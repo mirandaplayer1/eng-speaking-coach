@@ -122,12 +122,17 @@ function db() {
   if (!dbp) dbp = new Promise((res, rej) => { const q = indexedDB.open("coach", 1); q.onupgradeneeded = () => { const os = q.result.createObjectStore("recs", { keyPath: "id", autoIncrement: true }); os.createIndex("ref", "ref"); }; q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
   return dbp;
 }
+// 錄音只給錄的那個帳號看。以前沒標帳號的舊錄音，歸給這台手機上最早建立的帳號
+function mineRec(r) {
+  if (!window.Sync || !Sync.signedIn()) return true;
+  return r.uid ? r.uid === Sync.uid() : Sync.recsOwner() === Sync.uid();
+}
 async function recsFor(ref) {
-  try { const d = await db(); return await new Promise(res => { const q = d.transaction("recs").objectStore("recs").index("ref").getAll(ref); q.onsuccess = () => res(q.result.sort((a, b) => b.ts - a.ts)); q.onerror = () => res([]); }); } catch (e) { return []; }
+  try { const d = await db(); return await new Promise(res => { const q = d.transaction("recs").objectStore("recs").index("ref").getAll(ref); q.onsuccess = () => res(q.result.filter(mineRec).sort((a, b) => b.ts - a.ts)); q.onerror = () => res([]); }); } catch (e) { return []; }
 }
 async function saveRec(r) {
   try {
-    const d = await db(), rec = { ref: r.reference, ts: Date.now(), score: r.scores.pron, audio: r.audio, words: r.words.map(w => ({ w: w.w, t0: w.t0, t1: w.t1 })), result: { reference: r.reference, heard: r.heard, scores: r.scores, words: r.words } };
+    const d = await db(), rec = { uid: window.Sync && Sync.uid() || null, ref: r.reference, ts: Date.now(), score: r.scores.pron, audio: r.audio, words: r.words.map(w => ({ w: w.w, t0: w.t0, t1: w.t1 })), result: { reference: r.reference, heard: r.heard, scores: r.scores, words: r.words } };
     await new Promise(res => { const tx = d.transaction("recs", "readwrite"); tx.objectStore("recs").add(rec); tx.oncomplete = res; tx.onerror = res; });
     const all = await recsFor(r.reference);
     if (all.length > 10) { const tx = d.transaction("recs", "readwrite"); all.slice(10).forEach(x => tx.objectStore("recs").delete(x.id)); }

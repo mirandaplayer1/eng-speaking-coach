@@ -30,6 +30,19 @@
     if (ses) { clearTimeout(timer); timer = setTimeout(sync, 1500); }
   }
 
+  // 每個帳號的資料各自分開：換帳號或登出時，把這台手機上要同步的資料清掉（雲端那份還在，再登入就拉回來）
+  function wipeLocal() {
+    const ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (SYNCED(k)) ks.push(k); }
+    ks.forEach(k => { try { rawDel.call(localStorage, k); } catch (e) {} });
+    meta = {}; dirty = []; put("sync-meta", meta); put("sync-dirty", dirty);
+  }
+  // 錄音檔（IndexedDB，不同步）以前沒有標是誰的。歸給這台手機上「最早建立的帳號」，其他帳號看不到
+  function noteOwner(id, created) {
+    if (!created) return;
+    const o = get("recs-owner", null);
+    if (!o || (o.created && created < o.created)) put("recs-owner", { id, created });
+  }
+
   /* ---------- Supabase：登入 ---------- */
   async function call(path, { method = "GET", body, token, prefer } = {}) {
     const h = { apikey: KEY, "content-type": "application/json" };
@@ -41,7 +54,7 @@
     return j;
   }
   function setSession(s, user) {
-    ses = s ? { access_token: s.access_token, refresh_token: s.refresh_token, expires_at: s.expires_at || Math.floor(Date.now() / 1000) + (+s.expires_in || 3600), id: user.id, email: user.email } : null;
+    ses = s ? { access_token: s.access_token, refresh_token: s.refresh_token, expires_at: s.expires_at || Math.floor(Date.now() / 1000) + (+s.expires_in || 3600), id: user.id, email: user.email, created: user.created_at || (ses && ses.created) || null } : null;
     if (ses) put("sync-session", ses); else { try { rawDel.call(localStorage, "sync-session"); } catch (e) {} }
   }
   // 拿一個還沒過期的通行證；快過期就換新的
@@ -70,7 +83,11 @@
       ui = { step: "idle", email: "", msg: "", err: "「" + user.email + "」還沒開放使用。請用有開放的信箱登入。" }; return draw();
     }
     // 這台手機上次登入的是別的帳號：以前記的「誰比較新」不能用了，當成第一次同步（兩邊合併）
-    if (get("sync-user", null) !== user.id) { meta = {}; dirty = []; put("sync-meta", meta); put("sync-dirty", dirty); put("sync-user", user.id); }
+    // 第一次在這台手機登入（以前沒登入時存的資料）：合併進這個帳號。換成另一個帳號：先清掉上一個帳號的資料，只拿這個帳號自己的
+    const prev = get("sync-user", null);
+    if (prev && prev !== user.id) wipeLocal();
+    else if (prev !== user.id) { meta = {}; dirty = []; put("sync-meta", meta); put("sync-dirty", dirty); }
+    put("sync-user", user.id); noteOwner(user.id, user.created_at);
     entering = true; setSession(s, user);
     ui = { step: "idle", email: "", msg: "", err: "" }; draw();
     await sync(true);
@@ -78,11 +95,13 @@
     window.dispatchEvent(new Event("sync-auth"));   // App 重新讀資料、重畫，然後才收掉登入畫面
     draw();
   }
-  function signOut() {
+  async function signOut() {
+    if (dirty.length) await sync(true);   // 還沒傳上去的先傳，清掉之前要確定雲端有一份
+    if (dirty.length) { state = "還有資料沒傳上去，連上網路後再登出"; return draw(); }
     const t = ses && ses.access_token;
-    setSession(null); state = "";
+    setSession(null); state = ""; wipeLocal();
     if (t) call("/auth/v1/logout", { method: "POST", token: t }).catch(() => {});
-    ui = { step: "idle", email: "", msg: "已登出。資料還留在這台手機裡，再登入就回來。", err: "" }; draw();
+    ui = { step: "idle", email: "", msg: "已登出。你的資料都在帳號裡，再登入就回來。", err: "" }; draw();
     window.dispatchEvent(new Event("sync-auth"));
   }
 
@@ -205,7 +224,9 @@
   /* ---------- 什麼時候同步 ---------- */
   window.addEventListener("online", () => sync());
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); else if (dirty.length && ses) sync(); });
-  window.Sync = { card, sync, signedIn: () => !!ses, email: () => ses && ses.email, _synced: SYNCED, _merge: mergeFirst };
+  // 一次性：修正之前換帳號時，上一個帳號的資料被併進新帳號。這台手機的資料都已經同步過，就清掉重拉這個帳號自己的
+  if (get("sync-scope", 0) !== 1) { put("sync-scope", 1); if (ses && !dirty.length) wipeLocal(); }
+  window.Sync = { card, sync, signedIn: () => !!ses, email: () => ses && ses.email, uid: () => ses && ses.id, recsOwner: () => (get("recs-owner", null) || {}).id || null, _synced: SYNCED, _merge: mergeFirst };
   draw();
   if (ses) sync(true);
 })();
