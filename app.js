@@ -29,9 +29,60 @@ function toast(t) { const d = document.createElement("div"); d.className = "toas
 let voice = null;
 function pickVoice() { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /Samantha|Ava|Allison/.test(v.name) && /en-US/.test(v.lang)) || vs.find(v => v.lang === "en-US") || null; }
 try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
+// 示範語音。有 Azure 金鑰就用 Azure 的真人感語音（iPhone 上比內建語音穩，也比較自然）；沒有或失敗就用手機內建語音。
+// iPhone Safari 的內建語音有幾個坑：cancel() 後馬上 speak() 會被吞掉、utterance 被回收就不會觸發 onend、有時卡在暫停。
+// 所以：只在真的在唸的時候才 cancel、保留 utterance、先 resume()，並且設看門狗：播不出來就提示，畫面不會卡在「AI 示範中…」。
+const ttsAudio = new Audio(); ttsAudio.playsInline = true;
+const ttsCache = new Map(); let ttsJob = 0, keepU = null;
+const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+function unlockTts() { if (ttsAudio.dataset.ok) return; try { ttsAudio.src = SILENT; const p = ttsAudio.play(); p && p.then(() => { ttsAudio.dataset.ok = 1; }).catch(() => {}); } catch (e) {} }
+async function azureTts(t, slow) {
+  const c = Azure.getCreds() || {}; if (!c.key || !c.region) return null;
+  const k = (slow ? "s|" : "n|") + t; if (ttsCache.has(k)) return ttsCache.get(k);
+  const x = t.replace(/[&<>]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
+  const rate = Math.round(((slow ? .7 : 1) * prefs.rate - 1) * 100);
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 4000);
+  try {
+    const r = await fetch(`https://${c.region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: "POST", signal: ctl.signal,
+      headers: { "Ocp-Apim-Subscription-Key": c.key, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3" },
+      body: `<speak version="1.0" xml:lang="en-US"><voice name="en-US-AvaMultilingualNeural"><prosody rate="${rate}%">${x}</prosody></voice></speak>` });
+    if (!r.ok) return null;
+    const blob = await r.blob(); if (!blob.size) return null;
+    const url = URL.createObjectURL(blob); ttsCache.set(k, url); return url;
+  } catch (e) { return null; } finally { clearTimeout(tm); }
+}
+function stopTts() { ttsJob++; try { ttsAudio.pause(); } catch (e) {} try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (e) {} }
+function browserTts(t, slow, end, job) {
+  let started = false, ended = false;
+  const fin = ok => { if (ended || job !== ttsJob) return; ended = true; end(ok); };
+  try {
+    const go = () => {
+      if (job !== ttsJob) return;
+      const u = new SpeechSynthesisUtterance(t); keepU = u;
+      u.lang = "en-US"; if (voice) u.voice = voice; u.rate = (slow ? .7 : 1) * prefs.rate;
+      u.onstart = () => { started = true; };
+      u.onend = () => fin(true); u.onerror = () => fin(started);
+      try { speechSynthesis.resume(); } catch (e) {}
+      speechSynthesis.speak(u);
+    };
+    if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(go, 80); } else go();
+  } catch (e) { return fin(false); }
+  setTimeout(() => { if (!started) { try { speechSynthesis.cancel(); } catch (e) {} fin(false); } }, 2500);          // 2.5 秒都沒開始：當作播不出來
+  setTimeout(() => fin(true), 2500 + t.split(/\s+/).length * 700 / ((slow ? .7 : 1) * prefs.rate));            // onend 沒來也不要卡住
+}
 function say(t, slow, then, gap) {
-  stopAudio();
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; if (voice) u.voice = voice; u.rate = (slow ? .7 : 1) * prefs.rate; if (then) u.onend = () => setTimeout(then, gap ?? 350); speechSynthesis.speak(u); } catch (e) { toast("這台裝置不能播放示範語音"); }
+  stopAudio(); stopTts();
+  const job = ttsJob;
+  const end = ok => { if (job !== ttsJob) return; if (!ok) toast("示範語音沒有播出來。檢查手機有沒有靜音，再按一次「聽示範」"); if (then) setTimeout(then, gap ?? 350); };
+  const hasKey = !!(Azure.getCreds() || {}).key;
+  if (hasKey) unlockTts();   // 在點擊當下解鎖播放器，等一下 Azure 的聲音回來才播得出來
+  if (!hasKey) return browserTts(t, slow, end, job);
+  azureTts(t, slow).then(url => {
+    if (job !== ttsJob) return;
+    if (!url) return browserTts(t, slow, end, job);
+    ttsAudio.src = url; ttsAudio.onended = () => end(true);
+    ttsAudio.play().catch(() => { if (job === ttsJob) browserTts(t, slow, end, job); });
+  });
 }
 
 // 每一題先由 AI 唸一次，唸完提示換你說（設定裡可以關掉）
@@ -55,7 +106,7 @@ function prime(blob) {
 }
 function playBlob(blob, t0, t1) {
   if (!blob) return toast("找不到這次錄音");
-  try { speechSynthesis.cancel(); } catch (e) {}
+  stopTts();
   prime(blob);
   const go = () => { if (t0 != null) player.currentTime = Math.max(0, t0 - .08); else if (player.currentTime) player.currentTime = 0; playEnd = t1 != null ? t1 + .12 : null; player.play().catch(() => toast("無法播放，請再按一次")); };
   if (t0 != null && player.readyState < 1) player.addEventListener("loadedmetadata", go, { once: true }); else go();
@@ -236,7 +287,7 @@ function record(r) {
 function doRecord() {
   if (ses.state === "listening") { Azure.stop(); ses.state = "processing"; return drawSheet(); }
   if (ses.state === "processing" || ses.state === "starting") return;
-  try { speechSynthesis.cancel(); } catch (e) {}
+  stopTts();
   stopAudio(); ses.cue = null;
   const ref = ses.items[ses.i].t;
   ses.sel = null;
