@@ -1062,6 +1062,297 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "文法",
+   "title": "比較級：more 還是 -er",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "比較兩個東西時，看形容詞的音節數：\n- **一個音節** 加 -er：fast → *faster*、cheap → *cheaper*\n- **兩個音節、y 結尾** 改 -ier：easy → *easier*、busy → *busier*\n- **其他兩個音節以上** 用 more：*more useful*、*more expensive*\n- 不規則：good → *better*、bad → *worse*\n\n中文母語者常見錯誤是兩個一起用：~~more faster~~、~~more easier~~。後面接 **than**，不是 ~~then~~。"
+    },
+    {
+     "type": "blanks",
+     "title": "選正確的比較級",
+     "items": [
+      {
+       "q": "Our tool is ___ than spreadsheets.",
+       "opts": [
+        [
+         "faster",
+         "more fast",
+         "more faster"
+        ]
+       ],
+       "a": [
+        "faster"
+       ],
+       "why": "fast 一個音節，加 -er。"
+      },
+      {
+       "q": "Setup is ___ than with other tools.",
+       "opts": [
+        [
+         "easier",
+         "more easy",
+         "more easier"
+        ]
+       ],
+       "a": [
+        "easier"
+       ],
+       "why": "easy 是 y 結尾，改 -ier。"
+      },
+      {
+       "q": "The new version is ___ for small teams.",
+       "opts": [
+        [
+         "usefuller",
+         "more useful"
+        ]
+       ],
+       "a": [
+        "more useful"
+       ],
+       "why": "useful 兩個音節不是 y 結尾，用 more。"
+      },
+      {
+       "q": "Our results this month are ___ than last month.",
+       "opts": [
+        [
+         "gooder",
+         "more good",
+         "better"
+        ]
+       ],
+       "a": [
+        "better"
+       ],
+       "why": "good 是不規則：better。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "拿你的產品跟現在用戶的替代方案比較，寫兩句，用到兩種不同的比較級。",
+     "speak": true,
+     "sample": [
+      "Our app is faster than doing it by hand.",
+      "It's also more reliable than a shared spreadsheet."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "發音",
+   "title": "連音：check it out 不是 check / it / out",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "英文母語者講話時，**前一個字的子音結尾會黏到下一個字的母音開頭**。所以 *check it out* 聽起來像 *che-ki-tout*。\n\n中文每個字都是獨立音節，所以我們習慣一個字一個字斷開，聽起來就很「頓」。規則只有一條：**子音結尾 + 母音開頭 → 連起來唸**。\n- *pick it up* → pi-ki-tup\n- *sign up* → si-nup\n- *an idea* → a-nidea\n\n先慢慢連，再加速。"
+    },
+    {
+     "type": "say",
+     "title": "短語",
+     "items": [
+      "Check it out.",
+      "Pick it up.",
+      "Sign up for free.",
+      "I have an idea."
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子",
+     "items": [
+      "You can sign up and try it out in a minute.",
+      "Let me walk you through it.",
+      "We built it on top of an open API."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "口說",
+   "title": "被追問時先給結論",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "投資人或客戶問問題時，中文習慣先鋪背景再講結論。英文聽眾會在前十秒就失去耐心。改成 **答案 → 理由 → 一個例子**：\n- *Short answer: yes.* / *Not yet, but...*\n- *The main reason is...*\n- *For example, ...*\n\n如果需要時間想，用 *That's a good question. Let me think for a second.* 而不是沉默或 *uh...*。"
+    },
+    {
+     "type": "say",
+     "title": "跟讀",
+     "items": [
+      "Short answer: yes. The main reason is that our users come back every week.",
+      "Not yet, but we're talking to three companies right now.",
+      "That's a good question. Let me think for a second."
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "有人問你 *Why now? Why hasn't anyone solved this before?* 用「答案、理由、例子」三句回答。",
+     "speak": true,
+     "sample": [
+      "Because the tools only became good enough last year.",
+      "The main reason is that AI can now read messy feedback reliably.",
+      "For example, a task that took a PM two hours now takes five minutes."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "發音",
+   "title": "弱讀：to、for、and、can 要唸輕",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "英文的節奏是**重要的字唸重、功能字唸輕**。功能字（to、for、and、can、of、a）在句子裡通常縮成很短的「ə」音：\n- *to* → /tə/\n- *for* → /fər/\n- *and* → /ən/\n- *can* → /kən/（但 can't 要唸完整、唸重）\n\n每個字都唸一樣重，聽起來就像在念單字表。這課練的是**把功能字壓扁**，讓實詞跳出來。"
+    },
+    {
+     "type": "say",
+     "title": "跟讀（實詞唸重、功能字唸輕）",
+     "items": [
+      "We want to help teams ship faster.",
+      "This is for founders and small teams.",
+      "You can try it for free.",
+      "It's a lot of work for a team of two."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "文法",
+   "title": "主動 vs 被動：誰做的",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "被動語態是 **be + 過去分詞**：*It was built in three weeks.* 重點放在「東西」而不是「誰做的」。\n\n什麼時候用：\n- **主動**：想強調你們的行動和責任。*We built it in three weeks.*（pitch 時大多用這個，聽起來比較有力）\n- **被動**：做的人不重要或不知道。*The data is stored in Taiwan.*、*It's used by 200 teams.*\n\n常見錯誤：漏掉 be。~~It used by 200 teams.~~"
+    },
+    {
+     "type": "blanks",
+     "title": "選正確的形式",
+     "items": [
+      {
+       "q": "Our app ___ by over 200 teams.",
+       "opts": [
+        [
+         "used",
+         "is used",
+         "is use"
+        ]
+       ],
+       "a": [
+        "is used"
+       ],
+       "why": "被動要 be + 過去分詞。"
+      },
+      {
+       "q": "We ___ the first version in three weeks.",
+       "opts": [
+        [
+         "built",
+         "were built"
+        ]
+       ],
+       "a": [
+        "built"
+       ],
+       "why": "主詞 we 是做的人，用主動。"
+      },
+      {
+       "q": "All data ___ on servers in Taiwan.",
+       "opts": [
+        [
+         "stores",
+         "is stored"
+        ]
+       ],
+       "a": [
+        "is stored"
+       ],
+       "why": "資料是被存的，用被動。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "寫兩句介紹你的產品：一句主動（強調你們做了什麼），一句被動（強調誰在用或怎麼被使用）。",
+     "speak": true,
+     "sample": [
+      "We launched the beta in October.",
+      "It's now used by teams in four countries."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "口說",
+   "title": "簡報收尾：一句 ask",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "很多簡報結尾是 *That's all, thank you.*，聽眾不知道你要什麼。收尾用三步：\n- **回到一句話重點**：*So in short, we help ___ do ___.*\n- **明確的 ask**：*We're looking for ___.*（投資、試用者、介紹）\n- **下一步**：*If that sounds interesting, let's set up a call next week.*\n\n最後的 *Thank you* 語調往下，表示結束。"
+    },
+    {
+     "type": "say",
+     "title": "跟讀",
+     "items": [
+      "So in short, we help small teams turn feedback into decisions.",
+      "We're looking for five teams to try it this month.",
+      "If that sounds interesting, let's set up a call next week."
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "替你的產品寫一段三句的收尾：重點、ask、下一步。",
+     "speak": true,
+     "sample": [
+      "So in short, we save founders two hours every week.",
+      "We're raising a small pre-seed round to grow the team.",
+      "If you'd like to see a demo, I can send you a link today."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "發音",
+   "title": "-ed 的三種唸法",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "過去式的 -ed 不是都唸「ed」，看前一個音：\n- **/t/**：前面是無聲子音（p、k、s、sh、ch、f）→ *helped*、*worked*、*launched*\n- **/d/**：前面是有聲音（母音、b、g、l、m、n、v、z）→ *signed*、*called*、*grew*... *improved*\n- **/ɪd/**：前面是 t 或 d → *started*、*added*、*tested*\n\n最常見的錯是每個都多唸一個音節：~~work-ed~~。只有 t、d 結尾才多一個音節。"
+    },
+    {
+     "type": "say",
+     "title": "單字",
+     "words": true,
+     "items": [
+      "helped",
+      "launched",
+      "signed",
+      "improved",
+      "started",
+      "tested"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子",
+     "items": [
+      "We launched in March and signed ten customers.",
+      "We tested it with users and improved the onboarding.",
+      "It started as a side project and grew from there."
+     ]
+    }
+   ]
   }
  ]
 }
