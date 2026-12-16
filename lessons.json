@@ -1066,80 +1066,96 @@
   {
    "date": "2026-12-16",
    "kind": "文法",
-   "title": "比較級：more 還是 -er",
+   "title": "預測的分寸：will、would、could、might",
    "blocks": [
     {
      "type": "text",
-     "md": "比較兩個東西時，看形容詞的音節數：\n- **一個音節** 加 -er：fast → *faster*、cheap → *cheaper*\n- **兩個音節、y 結尾** 改 -ier：easy → *easier*、busy → *busier*\n- **其他兩個音節以上** 用 more：*more useful*、*more expensive*\n- 不規則：good → *better*、bad → *worse*\n\n中文母語者常見錯誤是兩個一起用：~~more faster~~、~~more easier~~。後面接 **than**，不是 ~~then~~。"
+     "md": "Pitch 和投資人信裡最容易出問題的不是文法錯，是**語氣的確定程度跟證據不符**。同一句話換一個情態動詞，聽的人對你的可信度判斷就變了。\n\n確定程度由高到低：\n- **will**：你在承諾。只用在你能控制、或有數據撐的事。*We will ship the API in Q1.*\n- **should / expect to**：有根據的預估，留一點餘地。*We expect to reach break-even by Q3.*\n- **could / may**：可能性，常用在市場或機會。*This could open up the enterprise segment.*\n- **might**：低把握，聽起來在猜。pitch 裡少用。\n- **would**：假設條件下的結果，**一定隱含 if**。*With this round, we would hire two engineers.*（如果拿到錢）\n\n常見錯誤：拿 would 當「比較客氣的 will」。*Our revenue would grow 3x next year.* 母語者會問：在什麼條件下？"
     },
     {
      "type": "blanks",
-     "title": "選正確的比較級",
+     "title": "選最適合的那個字（看證據強度和語境）",
      "items": [
       {
-       "q": "Our tool is ___ than spreadsheets.",
+       "q": "We've signed the contract, so the pilot ___ start on January 5.",
        "opts": [
         [
-         "faster",
-         "more fast",
-         "more faster"
+         "will",
+         "could",
+         "might"
         ]
        ],
        "a": [
-        "faster"
+        "will"
        ],
-       "why": "fast 一個音節，加 -er。"
+       "why": "合約已簽、日期確定，是承諾。"
       },
       {
-       "q": "Setup is ___ than with other tools.",
+       "q": "Based on our current growth rate, we ___ to hit 1,000 users by March.",
        "opts": [
         [
-         "easier",
-         "more easy",
-         "more easier"
+         "will",
+         "expect",
+         "would"
         ]
        ],
        "a": [
-        "easier"
+        "expect"
        ],
-       "why": "easy 是 y 結尾，改 -ier。"
+       "why": "有數據但不是你能完全控制，用 expect to 留餘地。"
       },
       {
-       "q": "The new version is ___ for small teams.",
+       "q": "If we raise this round, we ___ double the engineering team.",
        "opts": [
         [
-         "usefuller",
-         "more useful"
+         "will",
+         "would",
+         "might"
         ]
        ],
        "a": [
-        "more useful"
+        "would"
        ],
-       "why": "useful 兩個音節不是 y 結尾，用 more。"
+       "why": "後面跟著 if 條件，用 would。用 will 也通，但 would 表示這是假設情境，比較謹慎。"
       },
       {
-       "q": "Our results this month are ___ than last month.",
+       "q": "Long term, this ___ become a platform for other tools.",
        "opts": [
         [
-         "gooder",
-         "more good",
-         "better"
+         "will",
+         "could",
+         "would"
         ]
        ],
        "a": [
-        "better"
+        "could"
        ],
-       "why": "good 是不規則：better。"
+       "why": "長期願景，沒有證據，用 could 表示可能性。用 will 會顯得過度自信。"
+      },
+      {
+       "q": "Our churn ___ be lower once we add onboarding, but we haven't tested it yet.",
+       "opts": [
+        [
+         "will",
+         "might",
+         "would"
+        ]
+       ],
+       "a": [
+        "might"
+       ],
+       "why": "還沒測過、自己也說沒把握，might 誠實。"
       }
      ]
     },
     {
      "type": "write",
-     "prompt": "拿你的產品跟現在用戶的替代方案比較，寫兩句，用到兩種不同的比較級。",
+     "prompt": "寫三句描述你接下來六個月的計畫：一句承諾（will）、一句有根據的預估（expect to / should）、一句願景（could）。每句的確定程度要跟你真實的把握一致。",
      "speak": true,
      "sample": [
-      "Our app is faster than doing it by hand.",
-      "It's also more reliable than a shared spreadsheet."
+      "We will launch the team plan in February.",
+      "We expect to convert about 5% of free users in the first quarter.",
+      "Over time, this could become the default way small teams review feedback."
      ]
     }
    ]
@@ -1147,29 +1163,32 @@
   {
    "date": "2026-12-17",
    "kind": "發音",
-   "title": "連音：check it out 不是 check / it / out",
+   "title": "連音和彈舌 t：a lot of、get it out",
    "blocks": [
     {
      "type": "text",
-     "md": "英文母語者講話時，**前一個字的子音結尾會黏到下一個字的母音開頭**。所以 *check it out* 聽起來像 *che-ki-tout*。\n\n中文每個字都是獨立音節，所以我們習慣一個字一個字斷開，聽起來就很「頓」。規則只有一條：**子音結尾 + 母音開頭 → 連起來唸**。\n- *pick it up* → pi-ki-tup\n- *sign up* → si-nup\n- *an idea* → a-nidea\n\n先慢慢連，再加速。"
+     "md": "上次的連音是「子音接母音就黏起來」。這課加上美式英文最明顯的特徵：**彈舌 t（flap t）**。\n\n規則：t 夾在兩個母音中間、而且後面那個音節不是重音時，t 會變成很快的一下彈舌，聽起來接近 d。\n- *water* → wa-der\n- *a lot of* → a lo-də\n- *get it out* → ge-di-dout\n- *what about* → wha-da-bout\n\n跨字也算：*get it* 的 t 後面接母音，所以彈。注意 **t 後面接子音就不彈**：*get started* 的 t 要停住。\n\n練習時先慢速確認每個彈舌，再用正常語速唸三次，最後一次不看字。"
     },
     {
      "type": "say",
      "title": "短語",
      "items": [
-      "Check it out.",
-      "Pick it up.",
-      "Sign up for free.",
-      "I have an idea."
+      "a lot of",
+      "get it out",
+      "what about",
+      "put it on",
+      "better",
+      "data"
      ]
     },
     {
      "type": "say",
-     "title": "句子",
+     "title": "句子（正常語速）",
      "items": [
-      "You can sign up and try it out in a minute.",
-      "Let me walk you through it.",
-      "We built it on top of an open API."
+      "We got a lot of feedback about it.",
+      "What about the data from last quarter?",
+      "Let's put it on the agenda and get it out by Friday.",
+      "It's a better fit for teams that need it right away."
      ]
     }
    ]
@@ -1177,29 +1196,30 @@
   {
    "date": "2026-12-18",
    "kind": "口說",
-   "title": "被追問時先給結論",
+   "title": "接住難題：What if Google builds this?",
    "blocks": [
     {
      "type": "text",
-     "md": "投資人或客戶問問題時，中文習慣先鋪背景再講結論。英文聽眾會在前十秒就失去耐心。改成 **答案 → 理由 → 一個例子**：\n- *Short answer: yes.* / *Not yet, but...*\n- *The main reason is...*\n- *For example, ...*\n\n如果需要時間想，用 *That's a good question. Let me think for a second.* 而不是沉默或 *uh...*。"
+     "md": "投資人最愛問的難題通常不是要答案，是要看你**被挑戰時的反應**。結構：**接住 → 轉向 → 證據**。\n- **接住（不辯解）**：*That's a fair question, and we think about it a lot.*\n- **轉向你的優勢**：*What they'd struggle with is...*／*Our advantage is...*\n- **用證據收尾**：*For example, three of our users switched from...*\n\n避免的反應：*No, they won't.*（太快否定）、*Good question...*（然後沉默）、長篇解釋背景。\n\n**任務**：下面三題，每題計時 45 秒，大聲回答，不看稿。答完用寫作區記下你最順的那一題。"
     },
     {
      "type": "say",
-     "title": "跟讀",
+     "title": "先跟讀範例句型",
      "items": [
-      "Short answer: yes. The main reason is that our users come back every week.",
-      "Not yet, but we're talking to three companies right now.",
-      "That's a good question. Let me think for a second."
+      "That's a fair question, and we think about it a lot.",
+      "What a big company would struggle with is moving this fast for a niche market.",
+      "For example, two of our users tried the big tools first and switched to us."
      ]
     },
     {
      "type": "write",
-     "prompt": "有人問你 *Why now? Why hasn't anyone solved this before?* 用「答案、理由、例子」三句回答。",
+     "prompt": "挑一題，用「接住、轉向、證據」寫出 45 秒的回答：(1) What if Google builds this? (2) Why would anyone pay for this? (3) Why are you the right person to build it?",
      "speak": true,
      "sample": [
-      "Because the tools only became good enough last year.",
-      "The main reason is that AI can now read messy feedback reliably.",
-      "For example, a task that took a PM two hours now takes five minutes."
+      "That's a fair question, and we've thought about it a lot.",
+      "Google builds for millions of users, so they won't go deep on a workflow this specific.",
+      "Our edge is speed: we talk to users every week and ship changes the same day.",
+      "Two of our customers actually tried a bigger tool first and came back to us."
      ]
     }
    ]
@@ -1207,20 +1227,29 @@
   {
    "date": "2026-12-19",
    "kind": "發音",
-   "title": "弱讀：to、for、and、can 要唸輕",
+   "title": "重音換位置，意思就變",
    "blocks": [
     {
      "type": "text",
-     "md": "英文的節奏是**重要的字唸重、功能字唸輕**。功能字（to、for、and、can、of、a）在句子裡通常縮成很短的「ə」音：\n- *to* → /tə/\n- *for* → /fər/\n- *and* → /ən/\n- *can* → /kən/（但 can't 要唸完整、唸重）\n\n每個字都唸一樣重，聽起來就像在念單字表。這課練的是**把功能字壓扁**，讓實詞跳出來。"
+     "md": "英文用**句子重音**表達重點，中文多半用加字（「是*我*說的」）。同一句話，重音放不同的字，意思不同：\n- *I didn't say he **stole** it.*（我說的是別的動作）\n- *I didn't say **he** stole it.*（我說的是別人）\n- ***I** didn't say he stole it.*（說的不是我）\n\n會議裡最實用的是**對比重音**，用來修正誤會或強調差異：\n- *We're not cutting the **price**, we're cutting the **plan**.*\n- *It's not a **feature** problem, it's an **onboarding** problem.*\n\n重音字要：音量稍大、音高拉高、母音拉長。其他字壓扁（上一課的弱讀）。"
     },
     {
      "type": "say",
-     "title": "跟讀（實詞唸重、功能字唸輕）",
+     "title": "對比重音（把對比的兩個字唸重）",
      "items": [
-      "We want to help teams ship faster.",
-      "This is for founders and small teams.",
-      "You can try it for free.",
-      "It's a lot of work for a team of two."
+      "We're not cutting the price, we're cutting the plan.",
+      "It's not a feature problem, it's an onboarding problem.",
+      "I said next week, not this week.",
+      "They want fewer features, not more."
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "想一個最近被誤解的事情，用 *It's not X, it's Y.* 的句型寫兩句修正。唸的時候把 X 和 Y 唸重。",
+     "speak": true,
+     "sample": [
+      "It's not a pricing issue, it's a trust issue.",
+      "We don't need more users yet, we need more active users."
      ]
     }
    ]
@@ -1228,65 +1257,79 @@
   {
    "date": "2026-12-20",
    "kind": "文法",
-   "title": "主動 vs 被動：誰做的",
+   "title": "強調句：What we learned is…",
    "blocks": [
     {
      "type": "text",
-     "md": "被動語態是 **be + 過去分詞**：*It was built in three weeks.* 重點放在「東西」而不是「誰做的」。\n\n什麼時候用：\n- **主動**：想強調你們的行動和責任。*We built it in three weeks.*（pitch 時大多用這個，聽起來比較有力）\n- **被動**：做的人不重要或不知道。*The data is stored in Taiwan.*、*It's used by 200 teams.*\n\n常見錯誤：漏掉 be。~~It used by 200 teams.~~"
+     "md": "母語者在簡報和寫作裡常用**分裂句（cleft sentence）**把重點挪到句尾，製造「鋪陳 → 重點」的效果。中文說「我們學到的是……」，英文也有對應結構，但很多人只會用 *We learned that...*。\n\n兩種主要結構：\n- **What 子句 + is/was + 重點**：*What surprised us **was** how often users skipped onboarding.*\n- **It is/was + 重點 + that 子句**：*It **was** the pricing page **that** drove most sign-ups.*\n\n文法重點：\n- What 子句當單數主詞，後面用 **is/was**（即使重點是複數）。*What we need **is** more engineers.*\n- 重點是動作時，用 **to + 原形** 或原形：*What we did **was (to) talk** to 50 users.*\n- It 分裂句強調的是人時，that 可以換 who：*It was our first customer **who** suggested it.*"
     },
     {
      "type": "blanks",
      "title": "選正確的形式",
      "items": [
       {
-       "q": "Our app ___ by over 200 teams.",
+       "q": "What we need right now ___ two more engineers.",
        "opts": [
         [
-         "used",
-         "is used",
-         "is use"
+         "is",
+         "are"
         ]
        ],
        "a": [
-        "is used"
+        "is"
        ],
-       "why": "被動要 be + 過去分詞。"
+       "why": "What 子句當單數主詞，動詞用 is。"
       },
       {
-       "q": "We ___ the first version in three weeks.",
+       "q": "What we did ___ talk to every user who churned.",
        "opts": [
         [
-         "built",
-         "were built"
+         "was",
+         "did"
         ]
        ],
        "a": [
-        "built"
+        "was"
        ],
-       "why": "主詞 we 是做的人，用主動。"
+       "why": "結構是 What we did was (to) + 原形。"
       },
       {
-       "q": "All data ___ on servers in Taiwan.",
+       "q": "It was our first customer ___ suggested the feature.",
        "opts": [
         [
-         "stores",
-         "is stored"
+         "who",
+         "what",
+         "which"
         ]
        ],
        "a": [
-        "is stored"
+        "who"
        ],
-       "why": "資料是被存的，用被動。"
+       "why": "強調的是人，用 who（或 that）。"
+      },
+      {
+       "q": "It's not the price ___ users complain about, it's the setup.",
+       "opts": [
+        [
+         "that",
+         "what"
+        ]
+       ],
+       "a": [
+        "that"
+       ],
+       "why": "It 分裂句用 that，不用 what。"
       }
      ]
     },
     {
      "type": "write",
-     "prompt": "寫兩句介紹你的產品：一句主動（強調你們做了什麼），一句被動（強調誰在用或怎麼被使用）。",
+     "prompt": "用分裂句寫三句你做產品學到的事：兩句用 What…is/was…，一句用 It was…that…",
      "speak": true,
      "sample": [
-      "We launched the beta in October.",
-      "It's now used by teams in four countries."
+      "What surprised us was how few users read the welcome email.",
+      "What we did next was cut onboarding from five steps to two.",
+      "It was that change that doubled our activation rate."
      ]
     }
    ]
@@ -1294,29 +1337,29 @@
   {
    "date": "2026-12-21",
    "kind": "口說",
-   "title": "簡報收尾：一句 ask",
+   "title": "具體的 ask：別說 we need help",
    "blocks": [
     {
      "type": "text",
-     "md": "很多簡報結尾是 *That's all, thank you.*，聽眾不知道你要什麼。收尾用三步：\n- **回到一句話重點**：*So in short, we help ___ do ___.*\n- **明確的 ask**：*We're looking for ___.*（投資、試用者、介紹）\n- **下一步**：*If that sounds interesting, let's set up a call next week.*\n\n最後的 *Thank you* 語調往下，表示結束。"
+     "md": "*We're looking for support* 或 *Any help would be great* 聽起來客氣，但對方無法答應，因為不知道要答應什麼。好的 ask 要讓對方**能在十秒內說 yes 或 no**。\n\n公式：**誰 + 做什麼具體的事 + 範圍或時間**\n- 模糊：*We need help with distribution.*\n- 具體：*Could you introduce us to one or two heads of product at Series A companies?*\n\n客氣但不卑微的句型：\n- *Would you be open to...?*（給對方空間說 no）\n- *The most helpful thing would be...*（直接指出你要的）\n- *Even a 15-minute call would help.*（降低門檻）"
     },
     {
      "type": "say",
      "title": "跟讀",
      "items": [
-      "So in short, we help small teams turn feedback into decisions.",
-      "We're looking for five teams to try it this month.",
-      "If that sounds interesting, let's set up a call next week."
+      "The most helpful thing would be an intro to two or three product leads.",
+      "Would you be open to a fifteen-minute call next week?",
+      "We're raising five hundred thousand, and we have two hundred committed."
      ]
     },
     {
      "type": "write",
-     "prompt": "替你的產品寫一段三句的收尾：重點、ask、下一步。",
+     "prompt": "把這三個模糊的 ask 改寫成具體版本：(1) We need help with marketing. (2) We're looking for investors. (3) Let us know if you have any feedback.",
      "speak": true,
      "sample": [
-      "So in short, we save founders two hours every week.",
-      "We're raising a small pre-seed round to grow the team.",
-      "If you'd like to see a demo, I can send you a link today."
+      "Could you share our post with the founders in your community this week?",
+      "We're raising five hundred thousand at pre-seed. Would you be open to a call on Thursday?",
+      "Could you try the onboarding and tell us the one step that felt confusing?"
      ]
     }
    ]
@@ -1324,32 +1367,33 @@
   {
    "date": "2026-12-22",
    "kind": "發音",
-   "title": "-ed 的三種唸法",
+   "title": "-ed 遇上下一個子音：asked them、launched today",
    "blocks": [
     {
      "type": "text",
-     "md": "過去式的 -ed 不是都唸「ed」，看前一個音：\n- **/t/**：前面是無聲子音（p、k、s、sh、ch、f）→ *helped*、*worked*、*launched*\n- **/d/**：前面是有聲音（母音、b、g、l、m、n、v、z）→ *signed*、*called*、*grew*... *improved*\n- **/ɪd/**：前面是 t 或 d → *started*、*added*、*tested*\n\n最常見的錯是每個都多唸一個音節：~~work-ed~~。只有 t、d 結尾才多一個音節。"
+     "md": "-ed 的三種唸法（/t/、/d/、/ɪd/）你已經會了。真正難的是**正常語速下，-ed 後面緊接子音**，很多人會把 -ed 整個吞掉，聽起來就變成現在式：\n- *We asked them* → 常被唸成 *We ask them*\n- *We launched today* → 變成 *We launch today*\n\n處理方式：**不用完整爆破，但舌頭要到位**。/t/、/d/ 發音位置做出來、停一個極短的拍子，再接下一個字。這叫「不爆破的 t/d」，母語者聽得到那個停頓。\n\n特別難的子音群：*asked* = /æskt/（三個子音連續）、*launched* = /lɔntʃt/。先慢慢把每個子音都做到，再加速。"
     },
     {
      "type": "say",
-     "title": "單字",
+     "title": "子音群",
      "words": true,
      "items": [
-      "helped",
+      "asked",
       "launched",
-      "signed",
-      "improved",
-      "started",
-      "tested"
+      "helped",
+      "changed",
+      "fixed",
+      "worked"
      ]
     },
     {
      "type": "say",
-     "title": "句子",
+     "title": "句子（-ed 後面接子音）",
      "items": [
-      "We launched in March and signed ten customers.",
-      "We tested it with users and improved the onboarding.",
-      "It started as a side project and grew from there."
+      "We asked them what they needed.",
+      "We launched today and fixed two bugs before lunch.",
+      "It helped them save time, and it changed how they work.",
+      "We worked through the weekend to get it done."
      ]
     }
    ]
