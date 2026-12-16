@@ -127,8 +127,10 @@ function mineRec(r) {
   if (!window.Sync || !Sync.signedIn()) return true;
   return r.uid ? r.uid === Sync.uid() : Sync.recsOwner() === Sync.uid();
 }
+// 舊的單字錄音：總分改用準確度（跟新的規則一樣）
+function fixOld(x) { if (x.result && x.result.scores && Azure.isShort(x.ref)) { x.result.scores = Azure.shortFix(x.ref, x.result.scores); x.score = x.result.scores.pron; } return x; }
 async function recsFor(ref) {
-  try { const d = await db(); return await new Promise(res => { const q = d.transaction("recs").objectStore("recs").index("ref").getAll(ref); q.onsuccess = () => res(q.result.filter(mineRec).sort((a, b) => b.ts - a.ts)); q.onerror = () => res([]); }); } catch (e) { return []; }
+  try { const d = await db(); return await new Promise(res => { const q = d.transaction("recs").objectStore("recs").index("ref").getAll(ref); q.onsuccess = () => res(q.result.filter(mineRec).map(fixOld).sort((a, b) => b.ts - a.ts)); q.onerror = () => res([]); }); } catch (e) { return []; }
 }
 async function saveRec(r) {
   try {
@@ -251,7 +253,7 @@ function drawSheet() {
 }
 function resultView(r, st, lb) {
   st = st || {}; lb = lb || { model: "示範" };
-  const s = r.scores, R = 42, L = 2 * Math.PI * R;
+  const s = Azure.shortFix(r.reference, r.scores), R = 42, L = 2 * Math.PI * R;
   const ring = `<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${col(s.pron)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L * s.pron / 100} ${L}"/></svg><b style="color:${col(s.pron)}">${s.pron}</b></div>`;
   const subs = [["準確", s.acc], ["流暢", s.flu], ["完整", s.comp], ["語調", s.pros]].filter(x => x[1] != null).map(([n, v]) => `<div><span>${n}</span><b style="color:${col(v)}">${v}</b></div>`).join("");
   const sel = st.sel ?? r.words.reduce((m, w, k) => (w.score < r.words[m].score ? k : m), 0);
@@ -368,6 +370,14 @@ window.addEventListener("sync-auth", () => {
 window.App = { drill: items => start(0, items), resultView, histView, saveRec, recsFor, record, playBlob, playMine, prime, stopAudio, say, toast, cls, isDemo: () => prefs.demo && !(Azure.getCreds() || {}).key, hasKey: () => !!(Azure.getCreds() || {}).key, goSettings: () => { S.tab = "settings"; render(); }, setDemo: v => { prefs.demo = v; store("prefs", prefs); } };
 // 以前沒有金鑰會自動開示範模式，結果錄音直接跳假分數。改成不自動開：沒有金鑰時清楚說要先設定，示範模式只在使用者自己選的時候用。
 if (prefs.v !== 2) { if (!(Azure.getCreds() || {}).key) prefs.demo = false; prefs.v = 2; store("prefs", prefs); }
+// 一次性：以前單字的分數被流暢度拉低，用存下來的錄音重算（準確度）
+(async () => {
+  if (prefs.shortFix) return;
+  const ks = Object.keys(stats.items).filter(k => Azure.isShort(k)); let ch = false;
+  for (const k of ks) { const h = await recsFor(k); if (h[0] && h[0].result) { stats.items[k] = h[0].score; ch = true; } }
+  if (ch) { store("stats", stats); if (!ses) render(); }
+  prefs.shortFix = 1; store("prefs", prefs);
+})();
 window.addEventListener("lessons-ready", () => { if (S.tab === "practice" && !ses) render(); });
 render();
 })();

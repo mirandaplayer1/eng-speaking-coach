@@ -10,6 +10,13 @@
     try { c ? localStorage.setItem("azure-creds", JSON.stringify(c)) : localStorage.removeItem("azure-creds"); } catch (e) {}
   }
 
+  // 3 個字以內（單字、短詞）：流暢度和語調沒有意義（前後的空白被當成停頓），還會把總分拉低。
+  // 這時不顯示流暢度和語調，總分直接用準確度。舊的錄音紀錄讀出來時也套用同一條規則。
+  const isShort = ref => String(ref || "").trim().split(/\s+/).filter(Boolean).length <= 3;
+  function shortFix(ref, s) {
+    if (!s || !isShort(ref)) return s;
+    return { ...s, pron: s.acc, flu: null, pros: null, short: true };
+  }
   // 回傳 { scores:{pron,acc,flu,comp,pros}, words:[{w, score, err, phon:[{p, score, nbest:[{p,score}]}]}], heard, raw }
   function normalize(json, reference) {
     const nb = json && json.NBest && json.NBest[0];
@@ -37,13 +44,13 @@
     return {
       reference,
       heard: nb.Display || json.DisplayText || "",
-      scores: {
+      scores: shortFix(reference, {
         pron: Math.round(pa.PronScore ?? 0),
         acc: Math.round(pa.AccuracyScore ?? 0),
         flu: Math.round(pa.FluencyScore ?? 0),
         comp: Math.round(pa.CompletenessScore ?? 0),
         pros: pa.ProsodyScore != null ? Math.round(pa.ProsodyScore) : null
-      },
+      }),
       words
     };
   }
@@ -201,8 +208,8 @@
       return { w: W, score, err: score < 60 ? "Mispronunciation" : "None", phon };
     });
     const acc = Math.round(words.reduce((a, b) => a + b.score, 0) / words.length);
-    return Promise.resolve({ reference, heard: reference, demo: true, words, scores: { pron: acc - 3, acc, flu: 84, comp: 100, pros: words.length > 2 ? 71 : null } });
+    return Promise.resolve({ reference, heard: reference, demo: true, words, scores: shortFix(reference, { pron: acc - 3, acc, flu: 84, comp: 100, pros: 71 }) });
   }
 
-  window.Azure = { assess, stop, cancel, mock, getCreds, setCreds, _openMic: openMic, _toWav: toWav };
+  window.Azure = { shortFix, isShort, assess, stop, cancel, mock, getCreds, setCreds, _openMic: openMic, _toWav: toWav };
 })();
