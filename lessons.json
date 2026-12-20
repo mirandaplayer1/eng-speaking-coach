@@ -1397,6 +1397,367 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "文法",
+   "title": "混合條件句：If we had…, we would be…",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "回顧決策時，母語者常用**混合條件句**：過去的假設，影響現在的結果。\n- **過去 → 現在**：*If we **had launched** earlier, we **would be** profitable now.*（if 用過去完成式，主句用 would + 原形）\n- **現在 → 過去**：*If I **were** more technical, I **would have built** the MVP myself.*（if 用過去式描述一直如此的狀態，主句用 would have + p.p.）\n- **純過去**：*If we **had talked** to users first, we **wouldn't have built** that feature.*\n\n判斷方法：分別問「if 那半句講的是什麼時候？」「結果是什麼時候？」時間不同就要混合。最常見的錯是兩邊都用 would：~~If we would have launched...~~"
+    },
+    {
+     "type": "blanks",
+     "title": "選正確的形式",
+     "items": [
+      {
+       "q": "If we ___ the pricing page sooner, we would have more paying users today.",
+       "opts": [
+        [
+         "had fixed",
+         "would fix",
+         "fixed"
+        ]
+       ],
+       "a": [
+        "had fixed"
+       ],
+       "why": "過去的動作，影響現在：if 用過去完成式。"
+      },
+      {
+       "q": "If I were better at sales, I ___ that deal last month.",
+       "opts": [
+        [
+         "would close",
+         "would have closed",
+         "had closed"
+        ]
+       ],
+       "a": [
+        "would have closed"
+       ],
+       "why": "現在一直如此的狀態，影響過去的結果：would have + p.p.。"
+      },
+      {
+       "q": "If we had hired a designer, our onboarding ___ much clearer now.",
+       "opts": [
+        [
+         "would be",
+         "would have been",
+         "will be"
+        ]
+       ],
+       "a": [
+        "would be"
+       ],
+       "why": "結果是現在的狀態，用 would + 原形。"
+      },
+      {
+       "q": "We ___ that feature if we had talked to users first.",
+       "opts": [
+        [
+         "wouldn't build",
+         "wouldn't have built",
+         "didn't build"
+        ]
+       ],
+       "a": [
+        "wouldn't have built"
+       ],
+       "why": "純過去的假設，兩邊都是過去。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "回顧一個你做過的產品決策，寫兩句混合條件句：一句「過去的不同選擇 → 現在的狀況」，一句「你一直以來的特質 → 過去的結果」。",
+     "speak": true,
+     "sample": [
+      "If we had charged from day one, we would have a clearer picture of demand now.",
+      "If I weren't so focused on details, I would have shipped the first version much earlier."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "口說",
+   "title": "把數字唸得像母語者",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Pitch 裡數字最多，也最容易卡住。中文以「萬」為單位，英文以**三位數**為單位（thousand、million、billion），所以腦中要先換算。\n- **1.2M** → *one point two million*\n- **$500K** → *five hundred thousand dollars*（也可以說 *half a million*）\n- **35%** → *thirty-five percent*\n- **3x** → *three times* 或 *threefold*\n- **Q3** → *Q three* 或 *the third quarter*\n- **2026** → *twenty twenty-six*\n\n更重要的是**給數字脈絡**：*We grew 40%* 不夠，要說 *40% month over month, for three months in a row.* 聽眾記得的是比較，不是數字本身。"
+    },
+    {
+     "type": "say",
+     "title": "跟讀",
+     "items": [
+      "We have one point two million in annual revenue.",
+      "We're raising five hundred thousand dollars at pre-seed.",
+      "Retention went from twenty percent to thirty-five percent in Q three.",
+      "That's three times what we had at the start of twenty twenty-six."
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "用你產品的三個真實（或估計）數字寫三句，每句都加上比較或脈絡（跟什麼比、多久時間）。",
+     "speak": true,
+     "sample": [
+      "We now have eight hundred weekly active users, up from two hundred in September.",
+      "About thirty percent of them use it every day.",
+      "Our cost per user dropped by half after we changed the model."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "發音",
+   "title": "語調：句尾上揚還是下降",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "語調比單一個音更影響別人對你的印象。三個基本規則：\n- **Yes/No 問句 → 上揚** ↗：*Is that okay?* *Can we start?*\n- **Wh- 問句 → 下降** ↘：*What do you think?* *When can we start?*（很多人用上揚，聽起來不確定或在質問）\n- **列舉 → 前面上揚、最後下降**：*We have chat ↗, email ↗, and Slack ↘.*\n\n陳述句結尾上揚（*We have 200 users ↗*），會讓聽的人覺得你在問問題、對自己的數字沒把握。Pitch 時的陳述句**要往下收**。"
+    },
+    {
+     "type": "say",
+     "title": "跟讀（注意句尾方向）",
+     "items": [
+      "Is that okay with you?",
+      "What do you think about the timeline?",
+      "We support chat, email, and Slack.",
+      "We have two hundred paying users."
+     ]
+    },
+    {
+     "type": "say",
+     "title": "同一句，兩種語調",
+     "items": [
+      "You're launching next week?",
+      "You're launching next week."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "文法",
+   "title": "精準動詞：別再用 get、make、do",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "*get、make、do、have* 文法都對，但很模糊。投資人信、簡報、LinkedIn 貼文裡換成精準動詞，句子會短、會有力。\n- *get users* → **acquire**、**attract**、**onboard**\n- *make the product better* → **improve**、**refine**、**streamline**\n- *make money* → **generate revenue**、**monetize**\n- *do research* → **interview**、**survey**、**analyze**\n- *get bigger* → **grow**、**scale**、**expand**\n- *have a problem with* → **struggle with**、**face**\n\n選的時候看**具體在做什麼**：onboard 是讓新用戶上手，acquire 是拉新。"
+    },
+    {
+     "type": "blanks",
+     "title": "選最精準的動詞",
+     "items": [
+      {
+       "q": "We ___ 300 new users through one LinkedIn post.",
+       "opts": [
+        [
+         "got",
+         "acquired",
+         "made"
+        ]
+       ],
+       "a": [
+        "acquired"
+       ],
+       "why": "拉新用戶，用 acquire。"
+      },
+      {
+       "q": "We ___ the signup flow from five steps to two.",
+       "opts": [
+        [
+         "made",
+         "streamlined",
+         "did"
+        ]
+       ],
+       "a": [
+        "streamlined"
+       ],
+       "why": "把流程簡化，用 streamline。"
+      },
+      {
+       "q": "Most small teams ___ with scattered feedback.",
+       "opts": [
+        [
+         "have",
+         "struggle",
+         "get"
+        ]
+       ],
+       "a": [
+        "struggle"
+       ],
+       "why": "struggle with 表示長期困擾。"
+      },
+      {
+       "q": "We plan to ___ through a per-seat subscription.",
+       "opts": [
+        [
+         "monetize",
+         "make money",
+         "get money"
+        ]
+       ],
+       "a": [
+        "monetize"
+       ],
+       "why": "正式說法：monetize。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "把這三句改寫成精準動詞版：(1) We got a lot of feedback. (2) We made the dashboard better. (3) We did interviews with 20 users.",
+     "speak": true,
+     "sample": [
+      "We collected feedback from over a hundred users.",
+      "We redesigned the dashboard around the three most-used metrics.",
+      "We interviewed twenty users in two weeks."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "口說",
+   "title": "30 秒電梯簡報，不准說 um",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "前面練過一句話講清楚、PREP、收尾 ask。今天把它們串起來，加上兩個限制：\n- **30 秒內**（大約 75 個英文字）\n- **不用 um、uh、like 填空**。想不到字就停半秒，停頓聽起來比填充詞自信。\n\n結構：**問題（一句）→ 你的解法（一句）→ 證據（一個數字）→ ask（一句）**。\n\n任務：先寫好，大聲講 3 次並計時。第 3 次不看稿，錄下來聽一次，數自己說了幾次填充詞。"
+    },
+    {
+     "type": "say",
+     "title": "範例跟讀",
+     "items": [
+      "Small teams get feedback from ten different places and miss what matters.",
+      "We built a tool that collects it automatically and sends a weekly summary.",
+      "Teams using it save about two hours a week.",
+      "We're looking for five more teams to try it this month."
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "寫你自己的 30 秒電梯簡報：問題、解法、一個數字、一個 ask。控制在 75 字以內。",
+     "speak": true,
+     "sample": [
+      "Founders spend hours every week digging through customer feedback.",
+      "Our tool reads every message and tells you the three things to fix next.",
+      "Early users cut that time from three hours to twenty minutes.",
+      "If you know a founder who'd try it, I'd love an intro."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "發音",
+   "title": "意群和停頓：一口氣講到哪裡",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "講長句時，母語者會把句子切成**意群（thought groups）**，每組三到六個字，組與組之間微停，每組裡有一個重音。切錯位置，聽的人要花力氣重組意思。\n\n切的規則：\n- 在**逗號、連接詞**（and、but、because）前停\n- **主詞很長時**，主詞後停：*The feature we launched last week | is already our most used.*\n- **不要切開**形容詞和名詞、動詞和受詞：~~our most | used feature~~\n\n下面的句子用 | 標出意群。每組裡挑一個字唸重，組間停約半拍。"
+    },
+    {
+     "type": "say",
+     "title": "跟讀（| 處停頓）",
+     "items": [
+      "The feature we launched last week | is already | our most used.",
+      "We talked to fifty founders, | and almost all of them | said the same thing.",
+      "Because the setup takes two minutes, | most teams | start using it the same day.",
+      "What we learned | is that people don't want more data, | they want fewer decisions."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "文法",
+   "title": "投資人更新信的分寸：seems to、suggests",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "寫投資人更新信或研究結論時，**早期數據不能講成事實**。母語者用**hedging**表達「證據指向這樣，但還沒定論」，這反而讓人覺得你嚴謹。\n- **動詞**：*suggest*、*indicate*、*appear to*、*seem to*\n  - *Early data **suggests** that teams who connect Slack retain better.*\n- **副詞**：*likely*、*largely*、*roughly*\n- **限定範圍**：*so far*、*in our sample*、*among early users*\n\n注意文法：*seem / appear* 後面接 **to + 原形**（*seems to improve*），*suggest / indicate* 後面接 **that 子句**。\n\n反過來，已驗證的事就不要 hedge：*We signed three contracts.* 不需要 *seem to have*。"
+    },
+    {
+     "type": "blanks",
+     "title": "選最適合的寫法",
+     "items": [
+      {
+       "q": "Early data ___ that weekly summaries reduce churn.",
+       "opts": [
+        [
+         "proves",
+         "suggests",
+         "seems"
+        ]
+       ],
+       "a": [
+        "suggests"
+       ],
+       "why": "早期數據不能 prove；suggest 後接 that 子句。"
+      },
+      {
+       "q": "Users who connect Slack ___ stay longer.",
+       "opts": [
+        [
+         "seem to",
+         "seem",
+         "are proving to"
+        ]
+       ],
+       "a": [
+        "seem to"
+       ],
+       "why": "seem 後接 to + 原形。"
+      },
+      {
+       "q": "We ___ three enterprise contracts in November.",
+       "opts": [
+        [
+         "seem to sign",
+         "signed",
+         "appear to have signed"
+        ]
+       ],
+       "a": [
+        "signed"
+       ],
+       "why": "已經發生的事實，不用 hedge。"
+      },
+      {
+       "q": "This is ___ driven by the new onboarding, though we're still testing.",
+       "opts": [
+        [
+         "definitely",
+         "likely",
+         "always"
+        ]
+       ],
+       "a": [
+        "likely"
+       ],
+       "why": "後半句說還在測，用 likely。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "寫一段三句的投資人更新：一句確定的事實、一句用 suggests 或 seems to 的早期觀察、一句下一步要驗證什麼。",
+     "speak": true,
+     "sample": [
+      "We reached 800 weekly active users in December.",
+      "Early data suggests that teams who invite a second member are twice as likely to stay.",
+      "In January, we'll test whether prompting invites during onboarding moves that number."
+     ]
+    }
+   ]
   }
  ]
 }
