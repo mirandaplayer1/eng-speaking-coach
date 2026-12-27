@@ -1758,6 +1758,334 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "口說",
+   "title": "會議裡插話和守住發言權",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "英文會議節奏快，等別人完全停下來才開口，常常就輪不到你。母語者用**短句信號**插話，不算失禮：\n- **插進去**：*Sorry to jump in, but...*／*Can I add something here?*\n- **接著別人說**：*Building on what Alex said, ...*／*To add to that, ...*\n- **被打斷時守住**：*Let me just finish this thought.*／*One more second, and then I'm all yours.*\n- **把話題拉回來**：*Going back to the pricing question, ...*\n\n關鍵是**語氣平穩、不道歉過度**。*Sorry, sorry, maybe I'm wrong, but...* 會削弱你接下來說的內容。"
+    },
+    {
+     "type": "say",
+     "title": "跟讀",
+     "items": [
+      "Sorry to jump in, but I think we're missing one thing.",
+      "Building on what Alex said, the data supports that too.",
+      "Let me just finish this thought, and then I'd love to hear yours.",
+      "Going back to the pricing question, I'd suggest we test two options."
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "想像一場會議：同事在講行銷預算，你想補充用戶數據；講到一半又被打斷。寫三句：插話、補充、守住發言權。",
+     "speak": true,
+     "sample": [
+      "Sorry to jump in, but I have some numbers that might help.",
+      "To add to that, most of our paying users found us through referrals.",
+      "Let me just finish this point, because it changes where the budget should go."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "發音",
+   "title": "字族的重音會搬家：ANalyze、aNALysis",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "同一個字根，加上字尾後**重音位置會移動**，母音也跟著變（沒重音的母音變成 ə）。很多人只會其中一個，另一個就唸錯。\n- **PHO**tograph → pho**TO**graphy → photo**GRA**phic\n- **AN**alyze → a**NAL**ysis → ana**LYT**ics\n- e**CON**omy → eco**NOM**ic\n- **STRAT**egy → stra**TE**gic\n- **PRO**duct → pro**DUC**tive → produc**TIV**ity\n\n規則：*-ic*、*-ity*、*-tion* 結尾，重音通常落在**字尾前一個音節**。"
+    },
+    {
+     "type": "say",
+     "title": "字族（一組一組唸）",
+     "words": true,
+     "items": [
+      "analyze",
+      "analysis",
+      "analytics",
+      "strategy",
+      "strategic",
+      "product",
+      "productive",
+      "productivity"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子",
+     "items": [
+      "Our analytics team ran a deeper analysis of the data.",
+      "It's a strategic decision, not just a product one.",
+      "The new workflow made the team more productive."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "文法",
+   "title": "倒裝強調：Not only did we…",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "否定或限制詞放句首時，後面要**倒裝**（助動詞提前），像問句的語序。這在簡報、年度回顧、投資人信裡很常見，有強調效果。\n- *Not only **did we** double revenue, but we also cut costs.*\n- ***Rarely do** customers churn after the first month.*\n- ***Only after** we talked to users **did we** realize the real problem.*\n- ***Never have we** seen this much demand.*\n\n文法重點：\n- 一般動詞要補 **do/does/did**：~~Not only we doubled~~ → *Not only did we double*\n- 現在完成式直接把 have 提前：*Never **have we** seen...*\n- *Only after / Only when* 的倒裝在**主句**，不在 after 子句裡"
+    },
+    {
+     "type": "blanks",
+     "title": "選正確的語序",
+     "items": [
+      {
+       "q": "Not only ___ our first enterprise client, but we also hired two engineers.",
+       "opts": [
+        [
+         "we signed",
+         "did we sign",
+         "we did sign"
+        ]
+       ],
+       "a": [
+        "did we sign"
+       ],
+       "why": "Not only 放句首要倒裝，補 did。"
+      },
+      {
+       "q": "Rarely ___ users ask for this feature.",
+       "opts": [
+        [
+         "do",
+         "are",
+         "have"
+        ]
+       ],
+       "a": [
+        "do"
+       ],
+       "why": "一般現在式動詞 ask，補 do 倒裝。"
+      },
+      {
+       "q": "Only after we launched ___ how much support work it needed.",
+       "opts": [
+        [
+         "we realized",
+         "did we realize"
+        ]
+       ],
+       "a": [
+        "did we realize"
+       ],
+       "why": "Only after 子句後面的主句倒裝。"
+      },
+      {
+       "q": "Never ___ this many sign-ups in a single week.",
+       "opts": [
+        [
+         "we have had",
+         "have we had",
+         "did we had"
+        ]
+       ],
+       "a": [
+        "have we had"
+       ],
+       "why": "現在完成式，have 提前。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "寫你這一年的兩個成果，用兩種不同的倒裝句（Not only…、Only after…、Never have we…）。",
+     "speak": true,
+     "sample": [
+      "Not only did we launch the product, but we also found our first paying users.",
+      "Only after we cut half the features did people start using it every day."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "口說",
+   "title": "60 秒年度回顧：用轉折說故事",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "講一年的經歷，最常見的問題是變成流水帳：*In January we... In March we... In June we...* 聽眾記不住。改成**轉折結構**，只講一個轉變：\n- **開場**：*Looking back at this year, the biggest shift was...*\n- **之前**：*At the start, we thought...*\n- **轉折**：*What changed everything was...*／*The turning point came when...*\n- **之後**：*Since then, ...*\n- **收尾**：*Going into next year, ...*\n\n時態：之前和轉折用**過去式**，*Since then* 後面用**現在完成式**（因為一直延續到現在）。\n\n任務：寫好後計時 60 秒講兩次，第二次不看稿。"
+    },
+    {
+     "type": "say",
+     "title": "轉折句型跟讀",
+     "items": [
+      "Looking back at this year, the biggest shift was how we think about users.",
+      "At the start, we thought more features would bring more people.",
+      "What changed everything was a single conversation with a customer who almost left.",
+      "Since then, we've cut half the roadmap and doubled retention."
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "用上面的五段結構，寫你自己 60 秒的年度回顧。只講一個轉變。",
+     "speak": true,
+     "sample": [
+      "Looking back at this year, the biggest shift was learning to say no.",
+      "At the start, I said yes to every feature request.",
+      "The turning point came when a user told me the product felt confusing.",
+      "Since then, we've focused on one workflow and our users have stayed longer.",
+      "Going into next year, I want to grow without losing that focus."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "發音",
+   "title": "/æ/ 和 /ɛ/：bad 和 bed",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "中文沒有 /æ/，所以 *bad* 常唸成 *bed*，*man* 變 *men*。在對話裡這會改變意思（*I had a sad day* 聽成 *I had a said day*）。\n\n口型差別：\n- **/ɛ/**（bed、men、head）：嘴巴微開，舌頭在中間，短而放鬆。\n- **/æ/**（bad、man、had）：**下巴往下拉很多**，嘴角往兩側張開，舌頭壓低往前。比 /ɛ/ 長一點，有點像「ㄝ」加上「ㄚ」之間。\n\n練習時把手放在下巴下：唸 /æ/ 時應該感覺到下巴明顯往下掉。"
+    },
+    {
+     "type": "say",
+     "title": "最小對立",
+     "words": true,
+     "items": [
+      "bad",
+      "bed",
+      "man",
+      "men",
+      "had",
+      "head",
+      "sat",
+      "set",
+      "land",
+      "lend"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "句子",
+     "items": [
+      "The plan had a bad start, but it landed well.",
+      "Ask the man at the back to stand up.",
+      "We had a chance to expand last January."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "kind": "文法",
+   "title": "把名詞還原成動詞：寫得更短",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "商業英文常見的冗長寫法是**名詞化**：把動詞變成名詞，再加一個沒意義的動詞撐起來。改回動詞，句子短、主詞清楚、更有力。\n- *We **made a decision** to pivot.* → *We **decided** to pivot.*\n- *We **conducted an analysis** of churn.* → *We **analyzed** churn.*\n- *There **was an improvement in** retention.* → *Retention **improved**.*\n- *We **gave consideration to** pricing.* → *We **considered** pricing.*\n\n辨認方法：找 *make / give / conduct / have / there is* + 名詞（decision、analysis、improvement、consideration）。這組合大多可以換成一個動詞。"
+    },
+    {
+     "type": "blanks",
+     "title": "選最精簡的寫法",
+     "items": [
+      {
+       "q": "We ___ to raise prices in March.",
+       "opts": [
+        [
+         "made the decision",
+         "decided",
+         "took a decision"
+        ]
+       ],
+       "a": [
+        "decided"
+       ],
+       "why": "make a decision → decide。"
+      },
+      {
+       "q": "Activation ___ after the redesign.",
+       "opts": [
+        [
+         "improved",
+         "saw an improvement",
+         "had improvement"
+        ]
+       ],
+       "a": [
+        "improved"
+       ],
+       "why": "there was an improvement in → improved。"
+      },
+      {
+       "q": "We ___ how users find the product.",
+       "opts": [
+        [
+         "conducted an investigation of",
+         "investigated"
+        ]
+       ],
+       "a": [
+        "investigated"
+       ],
+       "why": "conduct an investigation of → investigate。"
+      },
+      {
+       "q": "The team ___ the feedback before planning.",
+       "opts": [
+        [
+         "reviewed",
+         "carried out a review of"
+        ]
+       ],
+       "a": [
+        "reviewed"
+       ],
+       "why": "carry out a review of → review。"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "把這段改短：*We made a decision to carry out a review of our pricing, and there was an improvement in conversion after we gave consideration to user feedback.*",
+     "speak": true,
+     "sample": [
+      "We decided to review our pricing.",
+      "After we considered user feedback, conversion improved."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "口說",
+   "title": "被說 not right now 時，留住下一次",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "客戶或投資人說 *We're not interested right now* 時，大多數人會說 *Okay, thank you* 就結束。母語者會**接受、問一個問題、留下路徑**：\n- **接受，不辯解**：*Totally understand, thanks for being direct.*\n- **問原因（一個就好）**：*Out of curiosity, is it the timing or the fit?*\n- **留下路徑**：*Would it be okay if I check back in Q2?*／*Is there someone else on your team who might find this useful?*\n\n語氣要輕鬆，不能聽起來在推銷。*Totally* 和 *Out of curiosity* 能降低壓力。"
+    },
+    {
+     "type": "say",
+     "title": "跟讀",
+     "items": [
+      "Totally understand, thanks for being direct.",
+      "Out of curiosity, is it the timing or the fit?",
+      "Would it be okay if I check back in a few months?",
+      "Is there someone else on your team who might find this useful?"
+     ]
+    },
+    {
+     "type": "write",
+     "prompt": "一位投資人回信說 *Thanks, but it's a bit early for us.* 寫一封三句的回覆：接受、問一個問題、留下下一步。",
+     "speak": true,
+     "sample": [
+      "Thanks for the quick reply, that makes sense.",
+      "Out of curiosity, what would you want to see before it feels like the right stage?",
+      "I'll send you a short update in April, and we can see if it's a better fit then."
+     ]
+    }
+   ]
   }
  ]
 }
